@@ -1877,11 +1877,12 @@ On ajoute aussi la gestion des erreurs (500 sans fuite de détails) et on vérif
     kind: "cie",
     periods: "40 périodes",
     description:
-      "Une application mobile vit dans un environnement contraint : petit écran tactile, réseau intermittent, batterie limitée et système qui suspend l'app à tout moment. Ce module CIE apprend à concevoir l'expérience, structurer le code, stocker les données localement, consommer une API et publier l'application.",
+      "Une application mobile vit dans un environnement contraint : petit écran tactile, réseau intermittent, batterie limitée et système qui suspend l'app à tout moment. Ce module CIE apprend à concevoir l'expérience, structurer le code en C# avec .NET MAUI, décrire l'interface en XAML, stocker les données localement, consommer une API et publier l'application.",
     objectives: [
       "Tenir compte des contraintes propres au mobile : écrans, tactile, batterie, réseau intermittent et cycle de vie.",
       "Demander les bonnes permissions au bon moment et prévoir un fonctionnement dégradé si l'utilisateur refuse.",
       "Structurer une application mobile : interface, état, stockage local, appels API et synchronisation hors ligne.",
+      "Écrire une interface en XAML et sa logique en C# avec .NET MAUI.",
       "Construire, signer et publier une version de l'application sur un store.",
     ],
     lessons: [
@@ -1912,20 +1913,25 @@ On ajoute aussi la gestion des erreurs (500 sans fuite de détails) et on vérif
           },
           {
             type: "code",
-            lang: "javascript",
-            title: "Sauvegarder l'état au bon moment",
-            code: `// Pseudo-code inspiré du cycle de vie d'une app mobile
-// À la mise en arrière-plan : on sauvegarde le brouillon
-function onPause() {
-  stockageLocal.ecrire('brouillon', etat.brouillon);
+            lang: "csharp",
+            title: "Sauvegarder l'état au bon moment (C# / .NET MAUI)",
+            code: `// Dans App.xaml.cs : le cycle de vie d'une app .NET MAUI
+protected override void OnSleep()
+{
+    // Passage en arrière-plan : on sauvegarde le brouillon
+    Preferences.Set("brouillon", etat.Brouillon);
+    base.OnSleep();
 }
 
-// Au retour au premier plan : on relit l'état et on rafraîchit si besoin
-function onResume() {
-  etat.brouillon = stockageLocal.lire('brouillon') ?? '';
-  if (reseauDisponible()) {
-    synchroniser();
-  }
+protected override void OnResume()
+{
+    // Retour au premier plan : on relit l'état sauvegardé
+    etat.Brouillon = Preferences.Get("brouillon", string.Empty);
+    if (Connectivity.NetworkAccess == NetworkAccess.Internet)
+    {
+        _ = SynchroniserAsync();
+    }
+    base.OnResume();
 }
 
 // Ne jamais compter sur un traitement long lancé juste avant de quitter l'écran`,
@@ -1973,7 +1979,7 @@ function onResume() {
         blocks: [
           {
             type: "p",
-            text: "Une application mobile bien structurée ressemble à une bonne application web : l'interface affiche un état, les actions modifient cet état, et un dépôt de données s'occupe de parler au stockage local et à l'API. Cette séparation évite que les écrans deviennent des mille-feuilles de requêtes réseau et de conditions. Elle permet aussi de tester la logique sans émulateur et de changer de framework sans tout réécrire.",
+            text: "Une application mobile bien structurée ressemble à une bonne application web : l'interface affiche un état, les actions modifient cet état, et un dépôt de données s'occupe de parler au stockage local et à l'API. En .NET MAUI, l'interface se décrit en XAML et la logique s'écrit en C# (code-behind ou ViewModel) ; les mêmes principes s'appliquent à tout framework mobile. Cette séparation évite que les écrans deviennent des mille-feuilles de requêtes réseau et de conditions. Elle permet aussi de tester la logique sans émulateur et de changer de framework sans tout réécrire.",
           },
           {
             type: "list",
@@ -1986,24 +1992,59 @@ function onResume() {
           },
           {
             type: "code",
-            lang: "javascript",
-            title: "Un dépôt local-first avec file de synchronisation",
+            lang: "csharp",
+            title: "Un dépôt local-first avec file de synchronisation (C#)",
             code: `// Le dépôt sert le cache local d'abord, puis synchronise avec l'API
-async function ajouterTache(tache) {
-  const locale = { ...tache, idLocal: genererId(), synchro: false };
-  await baseLocale.taches.inserer(locale);
+public async Task AjouterTacheAsync(Tache tache)
+{
+    var locale = tache with { IdLocal = Guid.NewGuid(), Synchronisee = false };
+    await _baseLocale.InsererAsync(locale);
 
-  if (reseauDisponible()) {
-    try {
-      const distante = await api.creerTache(locale);
-      await baseLocale.taches.marquerSynchronisee(locale.idLocal, distante.id);
-    } catch (erreur) {
-      await fileSynchro.ajouter({ operation: 'creer', idLocal: locale.idLocal });
+    if (Connectivity.NetworkAccess == NetworkAccess.Internet)
+    {
+        try
+        {
+            var distante = await _api.CreerTacheAsync(locale);
+            await _baseLocale.MarquerSynchroniseeAsync(locale.IdLocal, distante.Id);
+        }
+        catch (HttpRequestException)
+        {
+            await _fileSynchro.AjouterAsync(new OperationSync("creer", locale.IdLocal));
+        }
     }
-  } else {
-    await fileSynchro.ajouter({ operation: 'creer', idLocal: locale.idLocal });
-  }
+    else
+    {
+        await _fileSynchro.AjouterAsync(new OperationSync("creer", locale.IdLocal));
+    }
 }`,
+          },
+          {
+            type: "code",
+            lang: "xaml",
+            title: "Une page .NET MAUI décrite en XAML",
+            code: `<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CoursesApp.Models"
+             x:Class="CoursesApp.Views.TachesPage"
+             Title="Mes tâches">
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <Label Text="{Binding MessageEtat}" FontAttributes="Bold" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Taches}">
+            <CollectionView.EmptyView>
+                <Label Text="Aucune tâche pour le moment."
+                       HorizontalTextAlignment="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Tache">
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="{Binding Intitule}" VerticalOptions="Center" />
+                        <CheckBox Grid.Column="1" IsChecked="{Binding Faite}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>`,
           },
           {
             type: "table",

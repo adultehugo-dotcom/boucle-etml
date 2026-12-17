@@ -10,6 +10,7 @@ import 'prismjs/components/prism-python';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-java';
 import 'prismjs/components/prism-csharp';
+import 'prismjs/components/prism-powershell';
 import 'prismjs/components/prism-php';
 import 'prismjs/components/prism-yaml';
 import 'prismjs/components/prism-docker';
@@ -79,6 +80,8 @@ const LANG_ALIASES: Record<string, string> = {
   svg: 'markup',
   py: 'python',
   cs: 'csharp',
+  ps1: 'powershell',
+  pwsh: 'powershell',
   yml: 'yaml',
   dockerfile: 'docker',
   txt: 'plain',
@@ -96,6 +99,7 @@ const LANG_LABEL: Record<string, string> = {
   json: 'JSON',
   java: 'Java',
   csharp: 'C#',
+  powershell: 'PowerShell',
   php: 'PHP',
   yaml: 'YAML',
   docker: 'Dockerfile',
@@ -112,8 +116,9 @@ function escapeHtml(input: string): string {
 
 export function highlightCode(code: string, lang: string): { html: string; label: string; grammar: string } {
   const normalized = (lang || 'text').toLowerCase();
-  const grammar = LANG_ALIASES[normalized] ?? normalized;
-  const label = LANG_LABEL[grammar] ?? (lang ? lang.toUpperCase() : 'Texte');
+  const isXaml = normalized === 'xaml';
+  const grammar = isXaml ? 'markup' : (LANG_ALIASES[normalized] ?? normalized);
+  const label = isXaml ? 'XAML' : (LANG_LABEL[grammar] ?? (lang ? lang.toUpperCase() : 'Texte'));
   if (grammar === 'plain' || !Prism.languages[grammar]) {
     return { html: escapeHtml(code), label, grammar: 'plain' };
   }

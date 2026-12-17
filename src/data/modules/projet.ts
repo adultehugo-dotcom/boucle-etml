@@ -958,7 +958,7 @@ Critères d’acceptation :
     kind: 'ecole',
     periods: '40 périodes',
     description:
-      'Tester n’est pas une étape facultative à la fin : c’est une façon de concevoir et de sécuriser chaque modification. Ce module présente la pyramide des tests, les techniques de conception de jeux de données, l’écriture de tests automatisés et le rapport de bug qui permet à l’équipe de corriger efficacement.',
+      'Tester n’est pas une étape facultative à la fin : c’est une façon de concevoir et de sécuriser chaque modification. Ce module présente la pyramide des tests, les techniques de conception de jeux de données, l’écriture de tests automatisés en C# avec xUnit (et les outils JavaScript comme AdonisJS ou Playwright) et le rapport de bug qui permet à l’équipe de corriger efficacement.',
     objectives: [
       'Choisir le bon niveau de test : unitaire, intégration ou bout en bout.',
       'Concevoir des jeux de tests à partir des classes d’équivalence et des valeurs limites.',
@@ -1031,24 +1031,31 @@ Critères d’acceptation :
         blocks: [
           {
             type: 'p',
-            text: 'Un bon test se lit en trois temps : Arrange (préparer les données), Act (exécuter l’action), Assert (vérifier le résultat). Il doit être déterministe : mêmes entrées, même résultat, sans dépendre de l’heure réelle, du hasard, de l’ordre d’exécution ou du réseau. Automatisé, il peut tourner à chaque commit ou avant chaque fusion.',
+            text: 'Un bon test se lit en trois temps : Arrange (préparer les données), Act (exécuter l’action), Assert (vérifier le résultat). Il doit être déterministe : mêmes entrées, même résultat, sans dépendre de l’heure réelle, du hasard, de l’ordre d’exécution ou du réseau. Automatisé, il peut tourner à chaque commit ou avant chaque fusion. En C#, xUnit et NUnit sont les frameworks courants ; côté JavaScript, AdonisJS (Japa) et Playwright couvrent les tests backend et E2E.',
           },
           {
             type: 'code',
-            lang: 'javascript',
-            title: 'Tests unitaires d’une fonction de remise',
-            code: `// Fonction testée : remise(prix, pourcentage) -> nombre ou null
-test('applique une remise de 20 % sur 100', () => {
-  // Arrange + Act
-  const resultat = remise(100, 20);
-  // Assert
-  expect(resultat).toBe(80);
-});
+            lang: 'csharp',
+            title: 'Tests unitaires xUnit d’une fonction de remise (C#)',
+            code: `// Fonction testée : Remise.Appliquer(prix, pourcentage) -> decimal? (null si invalide)
+public class RemiseTests
+{
+    [Fact]
+    public void Applique_une_remise_de_20_pourcent_sur_100()
+    {
+        // Arrange + Act
+        var resultat = Remise.Appliquer(100m, 20m);
+        // Assert
+        Assert.Equal(80m, resultat);
+    }
 
-test('refuse un pourcentage supérieur à 100', () => {
-  const resultat = remise(100, 150);
-  expect(resultat).toBeNull();
-});`,
+    [Fact]
+    public void Refuse_un_pourcentage_superieur_a_100()
+    {
+        var resultat = Remise.Appliquer(100m, 150m);
+        Assert.Null(resultat);
+    }
+}`,
           },
           { type: 'h', text: 'Choisir ses données de test' },
           {
@@ -1199,42 +1206,23 @@ test('refuse un pourcentage supérieur à 100', () => {
       {
         id: 'm450-e5',
         moduleId: 'm450',
-        type: 'code',
-        language: 'javascript',
+        type: 'fill',
         difficulty: 'moyen',
-        title: 'Une fonction prête pour les cas limites',
+        title: 'Une méthode prête pour les cas limites',
         prompt:
-          'Écris la fonction `appliquerRemise(prix, pourcentage)` qui retourne le prix remisé arrondi à deux décimales. Elle retourne `null` si `prix` est négatif, si `pourcentage` est hors de l’intervalle 0 à 100, ou si l’un des deux arguments n’est pas un nombre.\n\nPense aux cas limites : 0 %, 100 %, prix nul, pourcentage négatif.',
-        starter: `function appliquerRemise(prix, pourcentage) {
-  // Retourne le prix remisé arrondi à 2 décimales,
-  // ou null si les valeurs sont invalides.
-  return 0;
-}`,
-        functionName: 'appliquerRemise',
-        tests: [
-          { args: [100, 20], expected: 80, label: 'remise classique de 20 %' },
-          { args: [59.9, 10], expected: 53.91, label: 'arrondi à deux décimales' },
-          { args: [50, 0], expected: 50, label: 'remise nulle (limite basse)' },
-          { args: [0, 100], expected: 0, label: 'prix nul et remise maximale (limites)' },
-          { args: [100, -5], expected: null, label: 'pourcentage négatif refusé' },
-          { args: [100, 101], expected: null, label: 'pourcentage supérieur à 100 refusé' },
+          'Complète la méthode C# `AppliquerRemise` pour qu’elle retourne le prix remisé arrondi à deux décimales, ou `null` si `prix` est négatif, si `pourcentage` est hors de l’intervalle 0 à 100, ou si un argument est manquant.\n\nPense aux cas limites : 0 %, 100 %, prix nul, pourcentage négatif.',
+        text: 'public static class Remise\n{\n  public static decimal? AppliquerRemise(decimal? prix, decimal? pourcentage)\n  {\n    if (prix is null || pourcentage is null) return [[1]];\n    if (prix < 0 || pourcentage < 0 || pourcentage > [[2]]) return null;\n    var remise = prix.Value * (1 - pourcentage.Value / 100m);\n    return Math.Round(remise, [[3]], MidpointRounding.AwayFromZero);\n  }\n}',
+        lang: 'csharp',
+        blanks: [
+          { accept: ['null'], width: 6, placeholder: '?' },
+          { accept: ['100'], width: 5, placeholder: '?' },
+          { accept: ['2'], width: 4, placeholder: '?' },
         ],
-        solution: `function appliquerRemise(prix, pourcentage) {
-  if (typeof prix !== 'number' || typeof pourcentage !== 'number') {
-    return null;
-  }
-  if (Number.isNaN(prix) || Number.isNaN(pourcentage)) {
-    return null;
-  }
-  if (prix < 0 || pourcentage < 0 || pourcentage > 100) {
-    return null;
-  }
-  return Math.round(prix * (1 - pourcentage / 100) * 100) / 100;
-}`,
+        bank: ['null', '100', '2', '0', '1', 'Math.Floor'],
         explanation:
-          'On valide d’abord les types et les bornes (0 et 100 inclus, prix négatif refusé), puis on calcule `prix * (1 - pourcentage / 100)` et on arrondit à deux décimales avec `Math.round(valeur * 100) / 100`. Les tests couvrent une remise classique, un arrondi délicat, les bornes 0 et 100, et deux cas invalides. Une erreur fréquente consiste à utiliser `prix - pourcentage` ou à oublier la borne 100.',
-        hint: 'Traite les cas invalides avant de calculer, puis utilise `Math.round(... * 100) / 100`.',
-        tags: ['tests', 'cas limites', 'javascript'],
+          'On valide d’abord les arguments et les bornes (0 et 100 inclus, prix négatif refusé), puis on calcule `prix * (1 - pourcentage / 100)` et on arrondit à deux décimales avec `Math.Round(remise, 2, MidpointRounding.AwayFromZero)`. Les tests xUnit couvrent une remise classique, un arrondi délicat, les bornes 0 et 100, et deux cas invalides. Une erreur fréquente consiste à utiliser `prix - pourcentage` ou à oublier la borne 100.',
+        hint: 'Traite les cas invalides avant de calculer, puis arrondis avec `Math.Round(remise, 2, MidpointRounding.AwayFromZero)`.',
+        tags: ['tests', 'cas limites', 'csharp'],
       },
       {
         id: 'm450-e6',
@@ -1243,37 +1231,55 @@ test('refuse un pourcentage supérieur à 100', () => {
         difficulty: 'moyen',
         title: 'Le test qui valide le bug',
         prompt:
-          'Ce test est censé vérifier que `estPair(8)` retourne `true`. Il passe… même quand la fonction est cassée. Clique sur la ligne fautive.',
-        code: `function estPair(n) {
-  return n % 2 === 0;
-}
+          'Ce test xUnit est censé vérifier que `EstPair(8)` retourne `true`. Il passe… même quand la méthode est cassée. Clique sur la ligne fautive.',
+        code: `public class EstPairTests
+{
+    public static bool EstPair(int n)
+    {
+        return n % 2 == 0;
+    }
 
-function testEstPair() {
-  const resultat = estPair(8);
-  if (resultat === false) {
-    console.log('OK');
-  } else {
-    throw new Error('Échec : 8 devrait être pair');
-  }
+    [Fact]
+    public void TestEstPair()
+    {
+        var resultat = EstPair(8);
+        if (resultat == false)
+        {
+            Console.WriteLine("OK");
+        }
+        else
+        {
+            throw new Exception("Échec : 8 devrait être pair");
+        }
+    }
 }`,
-        lang: 'javascript',
-        buggyLine: 7,
-        fixedCode: `function estPair(n) {
-  return n % 2 === 0;
-}
+        lang: 'csharp',
+        buggyLine: 12,
+        fixedCode: `public class EstPairTests
+{
+    public static bool EstPair(int n)
+    {
+        return n % 2 == 0;
+    }
 
-function testEstPair() {
-  const resultat = estPair(8);
-  if (resultat === true) {
-    console.log('OK');
-  } else {
-    throw new Error('Échec : 8 devrait être pair');
-  }
+    [Fact]
+    public void TestEstPair()
+    {
+        var resultat = EstPair(8);
+        if (resultat == true)
+        {
+            Console.WriteLine("OK");
+        }
+        else
+        {
+            throw new Exception("Échec : 8 devrait être pair");
+        }
+    }
 }`,
         explanation:
-          'Ligne 7, la condition est inversée : le test affiche « OK » quand `estPair(8)` retourne `false`, donc il accepte un comportement faux. Il faut tester `resultat === true`. C’est un piège classique : un test qui passe ne prouve rien s’il n’est pas d’abord capable d’échouer sur un code erroné.',
-        hint: 'Demande-toi ce qui se passe si `estPair(8)` retourne `false` par erreur.',
-        tags: ['tests', 'debug'],
+          'Ligne 12, la condition est inversée : le test affiche « OK » quand `EstPair(8)` retourne `false`, donc il accepte un comportement faux. Il faut tester `resultat == true` (ou mieux, `Assert.True(EstPair(8))`). C’est un piège classique : un test qui passe ne prouve rien s’il n’est pas d’abord capable d’échouer sur un code erroné.',
+        hint: 'Demande-toi ce qui se passe si `EstPair(8)` retourne `false` par erreur.',
+        tags: ['tests', 'debug', 'csharp'],
       },
       {
         id: 'm450-e7',

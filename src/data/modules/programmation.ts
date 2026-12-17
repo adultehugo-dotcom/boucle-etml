@@ -11,7 +11,7 @@ export const programmationModules: LearningModule[] = [
     kind: "ecole",
     periods: "40 périodes",
     description:
-      "Le premier grand module de programmation : tu apprends à passer d'un énoncé flou à un programme qui fonctionne. Tu décomposes le problème, écris des algorithmes, structures ton code en fonctions et manipules variables, conditions, boucles et tableaux.",
+      "Le premier grand module de programmation, en C# avec Visual Studio : tu apprends à passer d'un énoncé flou à un programme qui fonctionne. Tu décomposes le problème, écris des algorithmes, structures ton code en méthodes et manipules variables, types, conditions, boucles et tableaux.",
     objectives: [
       "Décomposer un problème en sous-problèmes et identifier les entrées, le traitement et les sorties.",
       "Choisir la bonne structure de contrôle : séquence, condition ou boucle.",
@@ -72,29 +72,33 @@ FIN`,
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Une boucle avec un test à l'intérieur",
-            code: `const notes = [4.5, 3.8, 5.2, 2.9];
+            code: `var notes = new[] { 4.5, 3.8, 5.2, 2.9 };
 
-for (const note of notes) {
-  if (note >= 4) {
-    console.log(note + " : validé");
-  } else {
-    console.log(note + " : à reprendre");
-  }
+foreach (var note in notes)
+{
+    if (note >= 4)
+    {
+        Console.WriteLine(note + " : validé");
+    }
+    else
+    {
+        Console.WriteLine(note + " : à reprendre");
+    }
 }`,
           },
           {
             type: "callout",
             variant: "warning",
             title: "Attention aux bornes",
-            text: "Avec un tableau de longueur 4, les indices valides vont de 0 à 3. Écrire i <= notes.length fait une fois de trop : tu lis undefined et tu obtiens NaN dans tes calculs.",
+            text: "Avec un tableau de longueur 4, les indices valides vont de 0 à 3. Écrire i <= notes.Length fait un tour de trop : l'accès à notes[notes.Length] lève une IndexOutOfRangeException.",
           },
         ],
         takeaways: [
           "Commence toujours par identifier les entrées, le traitement et la sortie.",
           "Une condition choisit entre deux chemins ; une boucle répète un traitement.",
-          "Vérifie les bornes d'un tableau : le dernier indice est length - 1.",
+          "Vérifie les bornes d'un tableau : le dernier indice est Length - 1.",
         ],
       },
       {
@@ -110,14 +114,15 @@ for (const note of notes) {
           },
           {
             type: "code",
-            lang: "javascript",
-            title: "Une fonction avec paramètre par défaut",
-            code: `function calculerPrixTTC(prixHT, tauxTVA = 0.081) {
-  return prixHT * (1 + tauxTVA);
+            lang: "csharp",
+            title: "Une méthode avec paramètre par défaut",
+            code: `double CalculerPrixTtc(double prixHT, double tauxTva = 0.081)
+{
+    return prixHT * (1 + tauxTva);
 }
 
-const prix = calculerPrixTTC(100); // 108.1
-console.log(prix);`,
+var prix = CalculerPrixTtc(100); // 108.1
+Console.WriteLine(prix);`,
           },
           {
             type: "list",
@@ -125,7 +130,7 @@ console.log(prix);`,
               "Le nom est un verbe ou une question claire : calculerTotal, estValide, compterErreurs.",
               "Une fonction fait une seule chose. Si son nom contient « et », découpe-la.",
               "Les paramètres sont explicites : évite de lire des variables globales.",
-              "Retourne le résultat avec return au lieu de tout afficher avec console.log.",
+              "Retourne le résultat avec return au lieu de tout afficher avec Console.WriteLine.",
             ],
           },
           {
@@ -136,10 +141,10 @@ console.log(prix);`,
             type: "table",
             headers: ["Notion", "Ce que tu dois savoir", "Exemple"],
             rows: [
-              ["let", "Variable réaffectable, limitée à son bloc", "let total = 0; total += 5;"],
-              ["const", "Référence non réaffectable ; l'objet ou le tableau peut encore être modifié", "const notes = []; notes.push(4);"],
-              ["Portée de bloc", "Une variable déclarée dans { } n'existe pas dehors", "for (let i = 0; ...) { } // i invisible ici"],
-              ["Valeur vs référence", "Les nombres, textes et booléens sont copiés ; tableaux et objets sont partagés par référence", "const b = a; b.push(1) modifie aussi a"],
+              ["var", "Variable typée implicitement, réaffectable, limitée à son bloc", "var total = 0; total += 5;"],
+              ["Type explicite", "int, double, string, bool… rendent le type visible et vérifié à la compilation", "int notes = 0; double prix = 9.90;"],
+              ["Portée de bloc", "Une variable déclarée dans { } n'existe pas dehors", "for (var i = 0; i < 10; i++) { } // i invisible ici"],
+              ["Valeur vs référence", "Les types valeur (int, double, bool…) sont copiés ; les objets et tableaux sont partagés par référence", "var b = a; b.Add(1); modifie aussi a si a est une List<int>"],
             ],
           },
           {
@@ -151,14 +156,14 @@ console.log(prix);`,
           {
             type: "callout",
             variant: "warning",
-            title: "return arrête la fonction",
-            text: "Tout code placé après un return dans le même bloc n'est jamais exécuté. Vérifie aussi que chaque chemin (if et else) retourne bien une valeur.",
+            title: "return arrête la méthode",
+            text: "Tout code placé après un return dans le même bloc n'est jamais exécuté. En C#, une méthode qui retourne une valeur doit retourner sur chaque chemin (if et else), sinon le compilateur signale une erreur.",
           },
         ],
         takeaways: [
           "Une fonction doit avoir un nom clair, un seul rôle et des paramètres explicites.",
-          "return transmet une valeur utilisable ; console.log ne fait que l'afficher.",
-          "let autorise la réaffectation, const l'interdit ; la portée s'arrête au bloc.",
+          "return transmet une valeur utilisable ; Console.WriteLine ne fait que l'afficher.",
+          "var laisse le compilateur déduire le type ; le type explicite (int, double, string) documente le code.",
         ],
       },
       {
@@ -170,36 +175,38 @@ console.log(prix);`,
         blocks: [
           {
             type: "p",
-            text: "Un ordinateur ne stocke pas « une note » mais une valeur d'un certain type. En JavaScript, les types de base sont number, string, boolean, ainsi que null et undefined. Un tableau regroupe plusieurs valeurs dans un ordre précis, accessibles par leur indice à partir de 0.",
+            text: "Un ordinateur ne stocke pas « une note » mais une valeur d'un certain type. En C#, les types de base sont int, double, decimal, string, bool, ainsi que null pour les références. Un tableau (int[]) ou une List<int> regroupe plusieurs valeurs dans un ordre précis, accessibles par leur indice à partir de 0.",
           },
           {
             type: "table",
             headers: ["Type", "Exemples", "À retenir"],
             rows: [
-              ["number", "42, 3.14, -7", "Un seul type pour entiers et décimaux"],
-              ["string", "\"Lausanne\", 'A'", "Du texte ; + colle deux chaînes"],
-              ["boolean", "true, false", "Résultat d'une comparaison"],
-              ["array", "[4, 5, 3]", "Indices de 0 à length - 1"],
-              ["object", "{ nom: \"Ana\", age: 17 }", "Propriétés nommées"],
+              ["int / double / decimal", "42, 3.14, 19.90m", "int pour les entiers, double ou decimal pour les décimaux"],
+              ["string", "\"Lausanne\", \"A\"", "Du texte ; + concatène deux chaînes"],
+              ["bool", "true, false", "Résultat d'une comparaison"],
+              ["int[] / List<int>", "new[] { 4, 5, 3 }", "Indices de 0 à Length - 1"],
+              ["class / record", "new Eleve(\"Ana\", 17)", "Propriétés et méthodes nommées"],
             ],
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Parcourir un tableau et construire un résultat",
-            code: `const notes = [4.5, 3.2, 5.0, 2.8];
-let total = 0;
-let auDessusDe4 = 0;
+            code: `var notes = new[] { 4.5, 3.2, 5.0, 2.8 };
+var total = 0.0;
+var auDessusDe4 = 0;
 
-for (const note of notes) {
-  total += note;
-  if (note >= 4) {
-    auDessusDe4++;
-  }
+foreach (var note in notes)
+{
+    total += note;
+    if (note >= 4)
+    {
+        auDessusDe4++;
+    }
 }
 
-console.log("Moyenne : " + total / notes.length);
-console.log("Réussites : " + auDessusDe4);`,
+Console.WriteLine("Moyenne : " + total / notes.Length);
+Console.WriteLine("Réussites : " + auDessusDe4);`,
           },
           {
             type: "h",
@@ -207,23 +214,28 @@ console.log("Réussites : " + auDessusDe4);`,
           },
           {
             type: "code",
-            lang: "javascript",
-            title: "Comparer avec === et non avec =",
-            code: `const stock = 0;
+            lang: "csharp",
+            title: "Comparer avec == et non avec =",
+            code: `var stock = 0;
 
-if (stock === 0) {
-  console.log("Rupture de stock");
-} else if (stock < 5) {
-  console.log("Stock faible");
-} else {
-  console.log("Stock suffisant");
+if (stock == 0)
+{
+    Console.WriteLine("Rupture de stock");
+}
+else if (stock < 5)
+{
+    Console.WriteLine("Stock faible");
+}
+else
+{
+    Console.WriteLine("Stock suffisant");
 }`,
           },
           {
             type: "callout",
             variant: "warning",
             title: "Deux pièges classiques",
-            text: "Le signe = affecte une valeur, === compare deux valeurs. Et avec +, si l'un des opérandes est une chaîne, JavaScript colle au lieu d'additionner : \"2\" + 3 donne \"23\".",
+            text: "Le signe = affecte une valeur, == compare deux valeurs. En C#, les types sont vérifiés à la compilation : \"2\" + 3 ne compile pas, il faut convertir explicitement avec int.Parse(\"2\") + 3. Pour lire une saisie, utilise int.TryParse.",
           },
           {
             type: "list",
@@ -235,8 +247,8 @@ if (stock === 0) {
           },
         ],
         takeaways: [
-          "Un tableau se parcourt avec for...of, ou par indice de 0 à length - 1.",
-          "Utilise === pour comparer ; = sert uniquement à affecter.",
+          "Un tableau se parcourt avec foreach, ou par indice de 0 à Length - 1.",
+          "Utilise == pour comparer ; = sert uniquement à affecter.",
           "Un jeu d'essai doit couvrir le cas normal, les limites et un cas invalide.",
         ],
       },
@@ -252,19 +264,19 @@ if (stock === 0) {
         id: "m319-f2",
         moduleId: "m319",
         front: "Quelle structure utiliser pour répéter un traitement sur chaque note d'un tableau ?",
-        back: "Une boucle (par exemple for...of en JavaScript).",
+        back: "Une boucle (par exemple foreach en C#).",
       },
       {
         id: "m319-f3",
         moduleId: "m319",
-        front: "Quelle est la différence entre return et console.log ?",
-        back: "return renvoie une valeur utilisable par le reste du programme ; console.log affiche seulement dans la console.",
+        front: "Quelle est la différence entre return et Console.WriteLine ?",
+        back: "return renvoie une valeur utilisable par le reste du programme ; Console.WriteLine affiche seulement dans la console.",
       },
       {
         id: "m319-f4",
         moduleId: "m319",
-        front: "Pourquoi une boucle for (let i = 0; i <= tableau.length; i++) est-elle dangereuse ?",
-        back: "Elle dépasse le dernier indice valide (length - 1) et lit undefined. Il faut i < tableau.length.",
+        front: "Pourquoi une boucle for (var i = 0; i <= tableau.Length; i++) est-elle dangereuse ?",
+        back: "Elle dépasse le dernier indice valide (Length - 1) et lève une IndexOutOfRangeException. Il faut i < tableau.Length.",
       },
       {
         id: "m319-f5",
@@ -298,13 +310,13 @@ if (stock === 0) {
         moduleId: "m319",
         type: "truefalse",
         difficulty: "facile",
-        title: "return ou console.log ?",
+        title: "return ou Console.WriteLine ?",
         prompt:
-          "Une fonction qui calcule un résultat doit toujours l'afficher avec console.log pour que le reste du programme puisse l'utiliser.",
-        hint: "Pense à ce que la fonction renvoie à l'appelant.",
+          "Une méthode qui calcule un résultat doit toujours l'afficher avec Console.WriteLine pour que le reste du programme puisse l'utiliser.",
+        hint: "Pense à ce que la méthode renvoie à l'appelant.",
         correct: false,
         explanation:
-          "Faux. C'est return qui transmet la valeur à l'appelant. console.log affiche seulement le résultat dans la console : la valeur n'est pas récupérable par le reste du programme.",
+          "Faux. C'est return qui transmet la valeur à l'appelant. Console.WriteLine affiche seulement le résultat dans la console : la valeur n'est pas récupérable par le reste du programme.",
       },
       {
         id: "m319-e3",
@@ -331,10 +343,10 @@ if (stock === 0) {
         difficulty: "moyen",
         title: "Somme d'un tableau",
         prompt:
-          "Complète la fonction pour qu'elle retourne la somme de toutes les notes du tableau. Utilise la banque de mots ou tape ta réponse.",
+          "Complète la méthode pour qu'elle retourne la somme de toutes les notes du tableau. Utilise la banque de mots ou tape ta réponse.",
         hint: "Initialise le total à l'élément neutre de l'addition, puis ajoute chaque note.",
-        text: "function sommeNotes(notes) {\n  let total = [[1]];\n  for (const note of [[2]]) {\n    total [[3]] note;\n  }\n  return [[4]];\n}",
-        lang: "javascript",
+        text: "static double SommeNotes(int[] notes)\n{\n  var total = [[1]];\n  foreach (var note in [[2]])\n  {\n    total [[3]] note;\n  }\n  return [[4]];\n}",
+        lang: "csharp",
         blanks: [
           { accept: ["0"], width: 4, placeholder: "?" },
           { accept: ["notes"], width: 7, placeholder: "?" },
@@ -343,106 +355,81 @@ if (stock === 0) {
         ],
         bank: ["0", "1", "note", "notes", "+=", "-=", "total"],
         explanation:
-          "On initialise total à 0 (l'élément neutre de l'addition), on parcourt le tableau notes, on ajoute chaque note avec +=, puis on retourne total. Écrire total = note écraserait la somme précédente.",
+          "On initialise total à 0 (l'élément neutre de l'addition), on parcourt le tableau notes avec foreach, on ajoute chaque note avec +=, puis on retourne total. Écrire total = note écraserait la somme précédente.",
       },
       {
         id: "m319-e5",
         moduleId: "m319",
         type: "debug",
         difficulty: "moyen",
-        title: "La moyenne qui vaut NaN",
+        title: "La moyenne qui plante",
         prompt:
-          "Cette fonction devrait retourner la moyenne des notes, mais elle renvoie NaN dès qu'un tableau contient des nombres. Clique sur la ligne qui contient l'erreur.",
-        hint: "NaN apparaît quand un calcul utilise undefined. Combien de tours fait réellement la boucle ?",
-        code: `function moyenne(notes) {
-  let total = 0;
-  for (let i = 0; i <= notes.length; i++) {
-    total += notes[i];
-  }
-  return total / notes.length;
+          "Cette méthode devrait retourner la moyenne des notes, mais elle lève une IndexOutOfRangeException dès que le tableau contient des nombres. Clique sur la ligne qui contient l'erreur.",
+        hint: "L'exception apparaît quand l'accès dépasse le dernier indice. Combien de tours fait réellement la boucle ?",
+        code: `static double Moyenne(int[] notes)
+{
+    var total = 0.0;
+    for (var i = 0; i <= notes.Length; i++)
+    {
+        total += notes[i];
+    }
+    return total / notes.Length;
 }`,
-        lang: "javascript",
-        buggyLine: 3,
-        fixedCode: `function moyenne(notes) {
-  let total = 0;
-  for (let i = 0; i < notes.length; i++) {
-    total += notes[i];
-  }
-  return total / notes.length;
+        lang: "csharp",
+        buggyLine: 4,
+        fixedCode: `static double Moyenne(int[] notes)
+{
+    var total = 0.0;
+    for (var i = 0; i < notes.Length; i++)
+    {
+        total += notes[i];
+    }
+    return total / notes.Length;
 }`,
         explanation:
-          "La condition i <= notes.length fait un tour de trop : notes[notes.length] vaut undefined, et total + undefined donne NaN. Il faut i < notes.length. Le même piège existe avec for...of si on parcourt un tableau trop grand.",
+          "Ligne 4, la condition i <= notes.Length fait un tour de trop : notes[notes.Length] est en dehors du tableau et lève une IndexOutOfRangeException. Il faut i < notes.Length. Vérifie toujours la condition d'arrêt d'une boucle for.",
       },
       {
         id: "m319-e6",
         moduleId: "m319",
-        type: "code",
-        language: "javascript",
+        type: "fill",
         difficulty: "moyen",
         title: "Compter les positifs",
         prompt:
-          "Écris une fonction compterPositifs(nombres) qui retourne le nombre de valeurs strictement positives du tableau. Zéro et les nombres négatifs ne comptent pas.",
+          "Complète la méthode CompterPositifs pour qu'elle retourne le nombre de valeurs strictement positives du tableau. Zéro et les nombres négatifs ne comptent pas.",
         hint: "Parcours le tableau avec une boucle et incrémente un compteur seulement si la valeur est > 0.",
-        starter: `function compterPositifs(nombres) {
-  // Ton code ici
-  return 0;
-}`,
-        functionName: "compterPositifs",
-        tests: [
-          { args: [[-3, 0, 5, 8, -1]], expected: 2, label: "Mélange de négatifs, zéro et positifs" },
-          { args: [[]], expected: 0, label: "Tableau vide" },
-          { args: [[0, 0]], expected: 0, label: "Que des zéros" },
-          { args: [[12, 3.5, -2, 0.1]], expected: 3, label: "Décimaux positifs" },
+        text: "static int CompterPositifs(int[] nombres)\n{\n  var compteur = [[1]];\n  foreach (var nombre in nombres)\n  {\n    if (nombre [[2]] 0)\n    {\n      compteur[[3]];\n    }\n  }\n  return [[4]];\n}",
+        lang: "csharp",
+        blanks: [
+          { accept: ["0"], width: 4, placeholder: "?" },
+          { accept: [">"], width: 4, placeholder: "?" },
+          { accept: ["++", "+= 1"], width: 6, placeholder: "?" },
+          { accept: ["compteur"], width: 9, placeholder: "?" },
         ],
-        solution: `function compterPositifs(nombres) {
-  let compteur = 0;
-  for (const nombre of nombres) {
-    if (nombre > 0) {
-      compteur++;
-    }
-  }
-  return compteur;
-}`,
+        bank: ["0", "1", ">", ">=", "++", "--", "compteur", "nombre"],
         explanation:
           "Le compteur démarre à 0 et n'augmente que si nombre > 0. Attention au piège nombre >= 0, qui compterait zéro à tort. Le cas du tableau vide retourne bien 0 sans erreur.",
       },
       {
         id: "m319-e7",
         moduleId: "m319",
-        type: "code",
-        language: "javascript",
+        type: "fill",
         difficulty: "difficile",
         title: "Fusionner sans doublons",
         prompt:
-          "Écris une fonction fusionnerSansDoublons(a, b) qui retourne un nouveau tableau contenant les éléments de a puis ceux de b, sans doublons et en gardant l'ordre de première apparition.",
-        hint: "Crée un tableau résultat vide. Parcours a puis b ; ajoute un élément seulement s'il n'est pas déjà dans le résultat (includes).",
-        starter: `function fusionnerSansDoublons(a, b) {
-  // Ton code ici
-  return [];
-}`,
-        functionName: "fusionnerSansDoublons",
-        tests: [
-          { args: [[1, 2, 3], [2, 3, 4]], expected: [1, 2, 3, 4], label: "Nombres avec recoupements" },
-          { args: [["a", "b"], ["b", "c", "a"]], expected: ["a", "b", "c"], label: "Chaînes de caractères" },
-          { args: [[], []], expected: [], label: "Deux tableaux vides" },
-          { args: [[5, 5, 5], [5, 6]], expected: [5, 6], label: "Doublons déjà présents dans a" },
+          "Complète la méthode FusionnerSansDoublons qui retourne une nouvelle List<int> contenant les éléments de a puis ceux de b, sans doublons et en gardant l'ordre de première apparition.",
+        hint: "Crée une liste résultat vide. Parcours a puis b ; ajoute un élément seulement s'il n'est pas déjà dans le résultat (Contains).",
+        text: "static List<int> FusionnerSansDoublons(int[] a, int[] b)\n{\n  var resultat = new List<int>();\n  foreach (var element in a)\n  {\n    if (!resultat.[[1]](element))\n    {\n      resultat.[[2]](element);\n    }\n  }\n  foreach (var element in [[3]])\n  {\n    if (!resultat.Contains(element))\n    {\n      resultat.Add(element);\n    }\n  }\n  return [[4]];\n}",
+        lang: "csharp",
+        blanks: [
+          { accept: ["Contains"], width: 9, placeholder: "?" },
+          { accept: ["Add"], width: 5, placeholder: "?" },
+          { accept: ["b"], width: 4, placeholder: "?" },
+          { accept: ["resultat"], width: 9, placeholder: "?" },
         ],
-        solution: `function fusionnerSansDoublons(a, b) {
-  const resultat = [];
-  for (const element of a) {
-    if (!resultat.includes(element)) {
-      resultat.push(element);
-    }
-  }
-  for (const element of b) {
-    if (!resultat.includes(element)) {
-      resultat.push(element);
-    }
-  }
-  return resultat;
-}`,
+        bank: ["Contains", "Add", "b", "a", "resultat", "Remove", "Insert"],
         explanation:
-          "En parcourant a puis b et en testant includes avant chaque push, on conserve l'ordre de première apparition. Le piège serait de faire resultat = a.concat(b) puis de filtrer avec indexOf : cela fonctionne mais demande une étape supplémentaire et peut surprendre avec les valeurs égales. Vérifie aussi que a et b ne sont pas modifiés.",
+          "En parcourant a puis b et en testant Contains avant chaque Add, on conserve l'ordre de première apparition. Une autre solution serait de concaténer a et b puis d'utiliser Distinct() : cela fonctionne aussi et préserve l'ordre de première apparition, mais il faut vérifier que la concaténation ne modifie pas les tableaux d'origine.",
       },
     ],
   },
@@ -456,10 +443,10 @@ if (stock === 0) {
     kind: "ecole",
     periods: "40 périodes",
     description:
-      "Tu apprends à écrire de petits scripts pour automatiser des tâches répétitives : trier des fichiers, lire des logs, sauvegarder un dossier. Tu verras aussi ce qui distingue un script bricolé d'un script fiable, planifiable et sans mauvaise surprise.",
+      "Tu apprends à écrire de petits scripts PowerShell pour automatiser des tâches répétitives : trier des fichiers, lire des logs, sauvegarder un dossier. Tu verras aussi ce qui distingue un script bricolé d'un script fiable, planifiable et sans mauvaise surprise.",
     objectives: [
       "Reconnaître les tâches répétitives et risquées qui méritent d'être automatisées.",
-      "Écrire un script qui accepte des arguments, parcourt des fichiers et affiche un résultat clair.",
+      "Écrire un script PowerShell qui accepte des paramètres, parcourt des fichiers et affiche un résultat clair.",
       "Gérer les erreurs avec des codes de sortie et des messages sur la bonne sortie.",
       "Rendre un script idempotent, journalisé et testable avant de le planifier.",
     ],
@@ -469,7 +456,7 @@ if (stock === 0) {
         title: "Un script, c'est un programme qui travaille pour toi",
         duration: 8,
         summary:
-          "Du bon usage des scripts : repérer la tâche répétitive, choisir entre shell et Python, et passer des arguments proprement.",
+          "Du bon usage des scripts : repérer la tâche répétitive, découvrir PowerShell et passer des paramètres proprement.",
         blocks: [
           {
             type: "p",
@@ -479,57 +466,58 @@ if (stock === 0) {
             type: "table",
             headers: ["Outil", "Points forts", "Quand le choisir"],
             rows: [
-              ["Shell (Bash)", "Appeler des commandes système, enchaîner des programmes, gérer des fichiers", "Orchestration rapide sur un système Linux ou macOS"],
-              ["Python", "Logique riche, texte, dates, bibliothèques, lisibilité", "Traitement de données, parsing, script qui grossit"],
-              ["PowerShell", "Très intégré à Windows et à ses objets", "Automatisation sur un parc de postes Windows"],
+              ["PowerShell", "Langage à la fois shell et script : objets .NET, pipelines, accès au système Windows, aux fichiers, au réseau et au registre", "Automatisation sur Windows, Active Directory, postes et serveurs"],
+              ["Cmdlets", "Commandes normalisées Verbe-Nom (Get-ChildItem, Copy-Item, Get-Content) avec des paramètres cohérents", "Lire, filtrer et transformer des objets dans un pipeline"],
+              ["Modules", "Extensions (ActiveDirectory, SqlServer, Pester…) importables à la demande", "Automatiser un service précis sans réinventer les commandes"],
             ],
           },
           {
             type: "code",
-            lang: "bash",
-            title: "Un script Bash qui reçoit un dossier en argument",
-            code: `#!/usr/bin/env bash
-set -euo pipefail
+            lang: "powershell",
+            title: "Un script PowerShell qui reçoit un dossier en paramètre",
+            code: `param(
+    [Parameter(Mandatory = $true)]
+    [string]$Dossier
+)
 
-dossier="$1"
+$ErrorActionPreference = 'Stop'
 
-if [ ! -d "$dossier" ]; then
-  echo "Dossier introuvable : $dossier" >&2
-  exit 1
-fi
+if (-not (Test-Path -Path $Dossier -PathType Container)) {
+    Write-Error "Dossier introuvable : $Dossier"
+    exit 1
+}
 
-for fichier in "$dossier"/*.log; do
-  echo "Fichier trouvé : $fichier"
-done`,
+Get-ChildItem -Path $Dossier -Filter *.log | ForEach-Object {
+    Write-Output "Fichier trouvé : $($_.FullName)"
+}`,
           },
           {
             type: "callout",
             variant: "key",
-            title: "Les arguments positionnels",
-            text: "Dans un script shell, $1 est le premier argument, $2 le deuxième, et $# leur nombre. Mets toujours les variables entre guillemets (\"$dossier\") pour supporter les espaces dans les noms de fichiers.",
+            title: "Les paramètres nommés",
+            text: "En PowerShell, un script déclare ses entrées avec param(...) : chaque paramètre a un nom et un type. On appelle ensuite le script avec -Dossier \"C:/Logs\" ou avec sa position. Les variables sont toujours précédées de $ et les chemins entre guillemets restent un seul argument.",
           },
           {
             type: "code",
-            lang: "python",
-            title: "Le même travail en Python",
-            code: `from pathlib import Path
-import sys
+            lang: "powershell",
+            title: "Le même travail avec un pipeline",
+            code: `param([string]$Dossier)
 
-dossier = Path(sys.argv[1])
-for fichier in dossier.glob("*.log"):
-    print("Fichier trouvé :", fichier.name)`,
+Get-ChildItem -Path $Dossier -Filter *.log |
+    Select-Object -ExpandProperty Name |
+    ForEach-Object { Write-Output "Fichier trouvé : $_" }`,
           },
           {
             type: "callout",
             variant: "warning",
             title: "Teste d'abord sur une copie",
-            text: "Un script qui déplace ou supprime des fichiers ne se lance jamais directement sur le dossier de production. Fais un dossier de test, puis ajoute une option --dry-run qui affiche ce qui serait fait sans rien modifier.",
+            text: "Un script qui déplace ou supprime des fichiers ne se lance jamais directement sur le dossier de production. Fais un dossier de test, puis ajoute un commutateur -DryRun qui affiche ce qui serait fait sans rien modifier.",
           },
         ],
         takeaways: [
           "Automatise une procédure stable, répétitive et source d'erreurs humaines.",
-          "Shell orchestre des commandes ; Python est plus confortable pour la logique et les données.",
-          "Passe les chemins en arguments et cite les variables pour gérer les espaces.",
+          "PowerShell combine commandes système et logique de script grâce à ses objets et ses pipelines.",
+          "Passe les chemins en paramètres (param) et mets-les entre guillemets pour gérer les espaces.",
         ],
       },
       {
@@ -547,26 +535,32 @@ for fichier in dossier.glob("*.log"):
             type: "table",
             headers: ["Mécanisme", "Rôle", "Exemple"],
             rows: [
-              ["Code de sortie", "0 = succès, une valeur non nulle = échec", "exit 1 dans un script Bash"],
-              ["stdout / stderr", "Séparer le résultat normal des messages d'erreur", "echo \"Erreur\" >&2"],
+              ["Code de sortie", "0 = succès, une valeur non nulle = échec", "exit 1 dans un script PowerShell"],
+              ["Flux de sortie", "Séparer le résultat normal (sortie) des erreurs et avertissements", "Write-Output, Write-Error, Write-Warning"],
               ["Journal (log)", "Garder une trace datée de ce qui s'est passé", "2026-03-04 08:00 sauvegarde OK"],
               ["Idempotence", "Relancer le script donne le même état final", "Ne supprimer que si le fichier existe encore"],
             ],
           },
           {
             type: "code",
-            lang: "bash",
+            lang: "powershell",
             title: "Échouer vite et proprement",
-            code: `#!/usr/bin/env bash
-set -euo pipefail
+            code: `param(
+    [Parameter(Mandatory = $true)][string]$SourceDir,
+    [Parameter(Mandatory = $true)][string]$BackupDir
+)
 
-source_dir="$1"
-backup_dir="$2"
-horodatage=$(date +%Y%m%d-%H%M%S)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
 
-mkdir -p "$backup_dir"
-tar -czf "$backup_dir/sauvegarde-$horodatage.tar.gz" "$source_dir"
-echo "$(date '+%F %T') sauvegarde OK : $source_dir" >> "$backup_dir/journal.log"`,
+$horodatage = Get-Date -Format 'yyyyMMdd-HHmmss'
+New-Item -ItemType Directory -Path $BackupDir -Force | Out-Null
+
+$archive = Join-Path $BackupDir "sauvegarde-$horodatage.zip"
+Compress-Archive -Path (Join-Path $SourceDir '*') -DestinationPath $archive -Force
+
+$ligne = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') sauvegarde OK : $SourceDir"
+Add-Content -Path (Join-Path $BackupDir 'journal.log') -Value $ligne`,
           },
           {
             type: "h",
@@ -575,17 +569,17 @@ echo "$(date '+%F %T') sauvegarde OK : $source_dir" >> "$backup_dir/journal.log"
           {
             type: "list",
             items: [
-              "Planifie le script avec cron (Linux) ou le Planificateur de tâches (Windows).",
+              "Planifie le script avec le Planificateur de tâches (Register-ScheduledTask) ou cron sur Linux.",
               "Écris un journal daté et prévois sa rotation pour qu'il ne remplisse pas le disque.",
-              "Envoie les erreurs sur stderr et fais en sorte qu'un échec soit visible (mail, alerte, code de sortie).",
+              "Envoie les erreurs sur le flux d'erreur (Write-Error) et fais en sorte qu'un échec soit visible (mail, alerte, code de sortie).",
               "Teste le cas normal, le cas « dossier absent » et une double exécution.",
             ],
           },
           {
             type: "callout",
             variant: "tip",
-            title: "set -euo pipefail, le trio gagnant",
-            text: "Dans un script Bash : -e arrête à la première commande en erreur, -u refuse les variables non définies, -o pipefail fait échouer un pipeline si une commande du milieu échoue.",
+            title: "$ErrorActionPreference = 'Stop' et Set-StrictMode",
+            text: "En PowerShell, $ErrorActionPreference = 'Stop' transforme les erreurs en exceptions et arrête le script ; Set-StrictMode -Version Latest refuse les variables non définies et les erreurs de syntaxe. Teste toujours tes scripts avec ces deux réglages activés.",
           },
           {
             type: "callout",
@@ -605,8 +599,8 @@ echo "$(date '+%F %T') sauvegarde OK : $source_dir" >> "$backup_dir/journal.log"
       {
         id: "m122-f1",
         moduleId: "m122",
-        front: "Que représente $1 dans un script Bash ?",
-        back: "Le premier argument passé au script. $2 est le deuxième, et $# le nombre total d'arguments.",
+        front: "Comment déclarer des paramètres dans un script PowerShell ?",
+        back: "Avec un bloc param(...) en tête de script, par exemple param([string]$Dossier). On appelle ensuite le script avec -Dossier \"C:/Logs\" ou par position.",
       },
       {
         id: "m122-f2",
@@ -623,14 +617,14 @@ echo "$(date '+%F %T') sauvegarde OK : $source_dir" >> "$backup_dir/journal.log"
       {
         id: "m122-f4",
         moduleId: "m122",
-        front: "Pourquoi mettre \"$dossier\" entre guillemets dans un script shell ?",
+        front: "Pourquoi mettre un chemin entre guillemets en PowerShell ?",
         back: "Pour que les espaces et caractères spéciaux dans le chemin soient traités comme un seul argument.",
       },
       {
         id: "m122-f5",
         moduleId: "m122",
-        front: "Que fait set -euo pipefail ?",
-        back: "Il arrête le script à la première erreur (-e), interdit les variables non définies (-u) et fait échouer un pipeline si une commande échoue (pipefail).",
+        front: "À quoi servent $ErrorActionPreference = 'Stop' et Set-StrictMode -Version Latest ?",
+        back: "Le premier arrête le script à la première erreur en la transformant en exception ; le second refuse les variables non définies et les erreurs de syntaxe.",
       },
     ],
     exercises: [
@@ -658,19 +652,19 @@ echo "$(date '+%F %T') sauvegarde OK : $source_dir" >> "$backup_dir/journal.log"
         moduleId: "m122",
         type: "fill",
         difficulty: "moyen",
-        title: "Un script Bash qui vérifie son argument",
+        title: "Un script PowerShell qui vérifie son paramètre",
         prompt: "Complète ce script pour qu'il s'arrête à la première erreur et refuse un dossier introuvable.",
-        hint: "Le trio set -euo pipefail, le premier argument, puis la commande qui termine le script.",
-        text: "#!/usr/bin/env bash\n[[1]] -euo pipefail\n\ndossier=\"[[2]]\"\nif [ ! -d \"$dossier\" ]; then\n  echo \"Dossier introuvable\" >&2\n  [[3]] 1\nfi",
-        lang: "bash",
+        hint: "Le bloc param, la variable du dossier, puis la commande qui termine le script.",
+        text: "[[1]](\n  [Parameter(Mandatory = $true)]\n  [string]$Dossier\n)\n\n$ErrorActionPreference = '[[2]]'\n\nif (-not (Test-Path -Path [[3]] -PathType Container)) {\n  Write-Error \"Dossier introuvable\"\n  exit 1\n}",
+        lang: "powershell",
         blanks: [
-          { accept: ["set"], width: 5, placeholder: "?" },
-          { accept: ["$1"], width: 5, placeholder: "?" },
-          { accept: ["exit"], width: 6, placeholder: "?" },
+          { accept: ["param"], width: 6, placeholder: "?" },
+          { accept: ["Stop"], width: 6, placeholder: "?" },
+          { accept: ["$Dossier"], width: 10, placeholder: "?" },
         ],
-        bank: ["set", "$1", "exit", "unset", "$0", "return"],
+        bank: ["param", "Stop", "$Dossier", "Continue", "function", "$args"],
         explanation:
-          "set -euo pipefail active le mode strict. $1 récupère le dossier passé en argument. exit 1 termine immédiatement le script avec un code d'échec, ce que le planificateur pourra détecter.",
+          "param(...) déclare le paramètre $Dossier. $ErrorActionPreference = 'Stop' transforme les erreurs en exceptions et arrête le script. Test-Path vérifie que le dossier existe, et exit 1 termine immédiatement le script avec un code d'échec, ce que le planificateur pourra détecter.",
       },
       {
         id: "m122-e3",
@@ -682,7 +676,7 @@ echo "$(date '+%F %T') sauvegarde OK : $source_dir" >> "$backup_dir/journal.log"
         items: [
           "Décrire la tâche et le résultat attendu (quoi sauvegarder, où, à quelle fréquence).",
           "Préparer un dossier de test avec des copies de fichiers.",
-          "Écrire le script avec des arguments validés et un mode --dry-run.",
+          "Écrire le script avec des paramètres validés et un mode -DryRun (simulation).",
           "Ajouter la gestion des erreurs, les codes de sortie et le journal.",
           "Tester le cas normal, le dossier absent et une double exécution.",
           "Planifier le script et vérifier régulièrement le journal et les alertes.",
@@ -697,28 +691,26 @@ echo "$(date '+%F %T') sauvegarde OK : $source_dir" >> "$backup_dir/journal.log"
         difficulty: "moyen",
         title: "Le compteur qui écrase tout",
         prompt:
-          "Ce script Python devrait afficher le nombre total de lignes de tous les fichiers .log du dossier, mais il n'affiche que le nombre de lignes du dernier fichier lu. Clique sur la ligne fautive.",
-        hint: "Regarde comment total évolue à chaque tour de boucle.",
-        code: `from pathlib import Path
-
-dossier = Path("logs")
-total = 0
-for fichier in dossier.glob("*.log"):
-    contenu = fichier.read_text()
-    total = len(contenu.splitlines())
-print("Total :", total, "lignes")`,
-        lang: "python",
-        buggyLine: 7,
-        fixedCode: `from pathlib import Path
-
-dossier = Path("logs")
-total = 0
-for fichier in dossier.glob("*.log"):
-    contenu = fichier.read_text()
-    total += len(contenu.splitlines())
-print("Total :", total, "lignes")`,
+          "Ce script PowerShell devrait afficher le nombre total de lignes de tous les fichiers .log du dossier, mais il n'affiche que le nombre de lignes du dernier fichier lu. Clique sur la ligne fautive.",
+        hint: "Regarde comment $total évolue à chaque tour de boucle.",
+        code: `$dossier = 'logs'
+$total = 0
+foreach ($fichier in Get-ChildItem -Path $dossier -Filter *.log) {
+    $lignes = Get-Content -Path $fichier.FullName
+    $total = $lignes.Count
+}
+Write-Output "Total : $total lignes"`,
+        lang: "powershell",
+        buggyLine: 5,
+        fixedCode: `$dossier = 'logs'
+$total = 0
+foreach ($fichier in Get-ChildItem -Path $dossier -Filter *.log) {
+    $lignes = Get-Content -Path $fichier.FullName
+    $total += $lignes.Count
+}
+Write-Output "Total : $total lignes"`,
         explanation:
-          "Ligne 7, total = ... écrase la valeur accumulée à chaque fichier. Il faut total += len(...) pour additionner. Le résultat final ne comptait donc que le dernier fichier parcouru par glob().",
+          "Ligne 5, $total = $lignes.Count écrase la valeur accumulée à chaque fichier. Il faut $total += $lignes.Count pour additionner. Le résultat final ne comptait donc que le dernier fichier parcouru par Get-ChildItem.",
       },
       {
         id: "m122-e5",
@@ -736,39 +728,23 @@ print("Total :", total, "lignes")`,
       {
         id: "m122-e6",
         moduleId: "m122",
-        type: "code",
-        language: "javascript",
+        type: "fill",
         difficulty: "moyen",
         title: "Extraire les erreurs d'un journal",
         prompt:
-          "Écris une fonction compterErreurs(lignes) qui reçoit un tableau de lignes de journal et retourne le nombre de lignes qui commencent par ERROR, après avoir retiré les espaces au début et à la fin.",
-        hint: "Pour chaque ligne, utilise ligne.trim() puis startsWith(\"ERROR\").",
-        starter: `function compterErreurs(lignes) {
-  // Ton code ici
-  return 0;
-}`,
-        functionName: "compterErreurs",
-        tests: [
-          {
-            args: [["2026-01-03 INFO démarrage", " ERROR disque plein ", "WARN lent", "ERROR réseau"]],
-            expected: 2,
-            label: "Deux erreurs, dont une avec des espaces",
-          },
-          { args: [[]], expected: 0, label: "Journal vide" },
-          { args: [["ERREUR système", "OK", "INFO : aucune ERROR"]], expected: 0, label: "ERROR au milieu de la ligne ne compte pas" },
-          { args: [["ERROR"]], expected: 1, label: "Ligne réduite au mot ERROR" },
+          "Complète le script PowerShell qui reçoit une liste de lignes de journal et compte celles qui commencent par ERROR, après avoir retiré les espaces au début et à la fin.",
+        hint: "Pour chaque ligne, utilise .Trim() puis .StartsWith('ERROR').",
+        text: "$compteur = 0\nforeach ($ligne in $lignes) {\n  if ($ligne.[[1]]().StartsWith('[[2]]')) {\n    $compteur[[3]]\n  }\n}\nWrite-Output [[4]]",
+        lang: "powershell",
+        blanks: [
+          { accept: ["Trim"], width: 6, placeholder: "?" },
+          { accept: ["ERROR"], width: 8, placeholder: "?" },
+          { accept: ["++", "+= 1"], width: 6, placeholder: "?" },
+          { accept: ["$compteur"], width: 11, placeholder: "?" },
         ],
-        solution: `function compterErreurs(lignes) {
-  let compteur = 0;
-  for (const ligne of lignes) {
-    if (ligne.trim().startsWith("ERROR")) {
-      compteur++;
-    }
-  }
-  return compteur;
-}`,
+        bank: ["Trim", "ERROR", "++", "$compteur", "ToUpper", "ERREUR", "--"],
         explanation:
-          "trim() enlève les espaces de début et de fin, puis startsWith(\"ERROR\") vérifie le préfixe exact. On ne compte ni ERREUR ni une ligne où ERROR apparaît au milieu du message. Une erreur classique est d'utiliser includes(\"ERROR\"), qui compte aussi la ligne INFO : aucune ERROR.",
+          ".Trim() enlève les espaces de début et de fin, puis .StartsWith('ERROR') vérifie le préfixe exact. On ne compte ni ERREUR ni une ligne où ERROR apparaît au milieu du message. Une erreur classique est d'utiliser -match 'ERROR', qui compte aussi la ligne INFO : aucune ERROR.",
       },
     ],
   },
@@ -782,7 +758,7 @@ print("Total :", total, "lignes")`,
     kind: "ecole",
     periods: "40 périodes",
     description:
-      "Tu passes d'une programmation de fonctions à une programmation d'objets qui collaborent. Tu verras comment une classe protège son état, comment l'héritage et la composition permettent de réutiliser du code, et comment modéliser un domaine proprement.",
+      "Tu passes d'une programmation de fonctions à une programmation d'objets qui collaborent en C#. Tu verras comment une classe protège son état, comment l'héritage et la composition permettent de réutiliser du code, et comment modéliser un domaine proprement.",
     objectives: [
       "Distinguer classe, objet et instance, et écrire une classe avec constructeur, attributs et méthodes.",
       "Appliquer l'encapsulation pour protéger les invariants d'un objet.",
@@ -803,34 +779,44 @@ print("Total :", total, "lignes")`,
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Une classe qui protège son solde",
-            code: `class Compte {
-  #solde;
+            code: `public class Compte
+{
+    private decimal solde;
 
-  constructor(titulaire, soldeInitial = 0) {
-    if (soldeInitial < 0) {
-      throw new Error("Le solde initial ne peut pas être négatif");
+    public string Titulaire { get; }
+
+    public decimal Solde => solde;
+
+    public Compte(string titulaire, decimal soldeInitial = 0m)
+    {
+        if (soldeInitial < 0)
+        {
+            throw new ArgumentException("Le solde initial ne peut pas être négatif");
+        }
+
+        Titulaire = titulaire;
+        solde = soldeInitial;
     }
-    this.titulaire = titulaire;
-    this.#solde = soldeInitial;
-  }
 
-  deposer(montant) {
-    if (montant <= 0) throw new Error("Montant invalide");
-    this.#solde += montant;
-  }
-
-  retirer(montant) {
-    if (montant <= 0 || montant > this.#solde) {
-      throw new Error("Retrait impossible");
+    public void Deposer(decimal montant)
+    {
+        if (montant <= 0)
+        {
+            throw new ArgumentException("Montant invalide");
+        }
+        solde += montant;
     }
-    this.#solde -= montant;
-  }
 
-  get solde() {
-    return this.#solde;
-  }
+    public void Retirer(decimal montant)
+    {
+        if (montant <= 0 || montant > solde)
+        {
+            throw new InvalidOperationException("Retrait impossible");
+        }
+        solde -= montant;
+    }
 }`,
           },
           {
@@ -841,9 +827,9 @@ print("Total :", total, "lignes")`,
             type: "list",
             items: [
               "L'objet garantit ses règles : ici, le solde ne devient jamais négatif.",
-              "L'extérieur utilise des méthodes (deposer, retirer) au lieu de bricoler les données directement.",
+              "L'extérieur utilise des méthodes (Deposer, Retirer) au lieu de bricoler les données directement.",
               "Tu peux changer l'intérieur de la classe sans casser les codes qui l'utilisent, tant que l'interface reste la même.",
-              "Un getter comme solde permet la lecture sans autoriser l'écriture sauvage.",
+              "Une propriété en lecture seule comme Solde permet la lecture sans autoriser l'écriture sauvage.",
             ],
           },
           {
@@ -857,9 +843,9 @@ print("Total :", total, "lignes")`,
             headers: ["Terme", "Définition", "Exemple"],
             rows: [
               ["Classe", "Le moule qui décrit attributs et méthodes", "Compte"],
-              ["Objet / instance", "Une valeur concrète créée avec new", "const c = new Compte(\"Ana\", 100)"],
-              ["Attribut", "Une donnée portée par l'objet", "titulaire, #solde"],
-              ["Méthode", "Une action que l'objet sait faire", "c.deposer(50)"],
+              ["Objet / instance", "Une valeur concrète créée avec new", "var c = new Compte(\"Ana\", 100m);"],
+              ["Attribut / champ", "Une donnée portée par l'objet", "Titulaire, solde (privé)"],
+              ["Méthode", "Une action que l'objet sait faire", "c.Deposer(50m);"],
             ],
           },
           {
@@ -888,32 +874,44 @@ print("Total :", total, "lignes")`,
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Héritage et polymorphisme",
-            code: `class Animal {
-  constructor(nom) {
-    this.nom = nom;
-  }
-  parler() {
-    return this.nom + " fait un bruit";
-  }
+            code: `public abstract class Animal
+{
+    public string Nom { get; }
+
+    protected Animal(string nom)
+    {
+        Nom = nom;
+    }
+
+    public abstract string Parler();
 }
 
-class Chien extends Animal {
-  parler() {
-    return this.nom + " aboie";
-  }
+public class Chien : Animal
+{
+    public Chien(string nom) : base(nom) { }
+
+    public override string Parler() => Nom + " aboie";
 }
 
-class Chat extends Animal {
-  parler() {
-    return this.nom + " miaule";
-  }
+public class Chat : Animal
+{
+    public Chat(string nom) : base(nom) { }
+
+    public override string Parler() => Nom + " miaule";
 }
 
-const animaux = [new Chien("Rex"), new Chat("Mina")];
-for (const animal of animaux) {
-  console.log(animal.parler());
+public static class Program
+{
+    public static void Main()
+    {
+        var animaux = new List<Animal> { new Chien("Rex"), new Chat("Mina") };
+        foreach (var animal in animaux)
+        {
+            Console.WriteLine(animal.Parler());
+        }
+    }
 }`,
           },
           {
@@ -922,7 +920,7 @@ for (const animal of animaux) {
             rows: [
               ["Relation", "La sous-classe est une spécialisation de la classe parente", "La classe utilise un autre objet pour remplir une partie de son rôle"],
               ["Couplage", "Fort : la sous-classe dépend des détails du parent", "Plus souple : on dépend d'une interface ou d'un contrat"],
-              ["Exemple", "Chien extends Animal", "Voiture possède un Moteur"],
+              ["Exemple", "Chien : Animal", "Voiture possède un Moteur"],
               ["Risque", "Hiérarchies profondes et fragiles", "Délégation parfois plus verbeuse"],
             ],
           },
@@ -932,7 +930,7 @@ for (const animal of animaux) {
           },
           {
             type: "p",
-            text: "Dans la boucle ci-dessus, on appelle animal.parler() sans savoir si l'objet est un Chien ou un Chat. Chaque objet choisit sa propre version de parler(). C'est le polymorphisme : un même appel, des comportements différents selon le type réel de l'objet. Pour que cela reste sain, une sous-classe doit pouvoir remplacer son parent sans surprendre l'appelant (principe de substitution de Liskov).",
+            text: "Dans la boucle ci-dessus, on appelle animal.Parler() sans savoir si l'objet est un Chien ou un Chat. Chaque objet choisit sa propre version de Parler(). C'est le polymorphisme : un même appel, des comportements différents selon le type réel de l'objet. Pour que cela reste sain, une sous-classe doit pouvoir remplacer son parent sans surprendre l'appelant (principe de substitution de Liskov).",
           },
           {
             type: "callout",
@@ -977,30 +975,64 @@ for (const animal of animaux) {
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Injection de dépendance simple",
-            code: `class ServiceCommande {
-  constructor(notificateur) {
-    this.notificateur = notificateur;
-  }
-
-  valider(commande) {
-    commande.statut = "validée";
-    this.notificateur.envoyer("Commande " + commande.id + " validée");
-  }
+            code: `public interface INotificateur
+{
+    void Envoyer(string message);
 }
 
-// En production
-const service = new ServiceCommande({ envoyer: (msg) => console.log(msg) });
+public class Commande
+{
+    public int Id { get; set; }
+    public string Statut { get; set; } = "";
+}
 
-// En test : un faux notificateur qui enregistre les messages
-const messages = [];
-const serviceTest = new ServiceCommande({ envoyer: (msg) => messages.push(msg) });`,
+public class ServiceCommande
+{
+    private readonly INotificateur notificateur;
+
+    public ServiceCommande(INotificateur notificateur)
+    {
+        this.notificateur = notificateur;
+    }
+
+    public void Valider(Commande commande)
+    {
+        commande.Statut = "validée";
+        notificateur.Envoyer("Commande " + commande.Id + " validée");
+    }
+}
+
+public class NotificateurConsole : INotificateur
+{
+    public void Envoyer(string message) => Console.WriteLine(message);
+}
+
+public class NotificateurMemoire : INotificateur
+{
+    private readonly List<string> messages;
+    public NotificateurMemoire(List<string> messages) => this.messages = messages;
+    public void Envoyer(string message) => messages.Add(message);
+}
+
+public static class Program
+{
+    public static void Main()
+    {
+        // En production
+        var service = new ServiceCommande(new NotificateurConsole());
+
+        // En test : un faux notificateur qui enregistre les messages
+        var messages = new List<string>();
+        var serviceTest = new ServiceCommande(new NotificateurMemoire(messages));
+    }
+}`,
           },
           {
             type: "list",
             items: [
-              "Nomme les classes au singulier et les méthodes par un verbe à l'infinitif.",
+              "Nomme les classes au singulier et les méthodes par un verbe à l'infinitif (PascalCase en C#).",
               "Une méthode de plus de 15-20 lignes ou une classe de plus de 200 lignes mérite d'être questionnée.",
               "Modélise les relations importantes, pas chaque attribut : le diagramme est un outil de communication.",
               "Vérifie les cardinalités : un client passe-t-il 0..1 ou 1..* commandes ?",
@@ -1105,7 +1137,7 @@ const serviceTest = new ServiceCommande({ envoyer: (msg) => messages.push(msg) }
           { left: "Polymorphisme", right: "Même appel, comportements différents selon l'objet" },
         ],
         explanation:
-          "La classe décrit, l'instance existe. L'encapsulation contrôle l'accès à l'état. Le polymorphisme permet d'écrire animal.parler() sans connaître le type exact de l'animal.",
+          "La classe décrit, l'instance existe. L'encapsulation contrôle l'accès à l'état. Le polymorphisme permet d'écrire animal.Parler() sans connaître le type exact de l'animal.",
       },
       {
         id: "m320-e4",
@@ -1117,12 +1149,12 @@ const serviceTest = new ServiceCommande({ envoyer: (msg) => messages.push(msg) }
         items: [
           "Définir la classe Compte avec ses attributs et son constructeur.",
           "Valider les paramètres dans le constructeur (solde initial non négatif).",
-          "Créer une instance avec new Compte(\"Ana\", 100).",
-          "Appeler une méthode comme deposer(50) pour faire évoluer l'état.",
-          "Lire le résultat avec le getter solde.",
+          "Créer une instance avec new Compte(\"Ana\", 100m).",
+          "Appeler une méthode comme Deposer(50m) pour faire évoluer l'état.",
+          "Lire le résultat avec la propriété Solde.",
         ],
         explanation:
-          "On définit d'abord le moule et ses règles, puis on crée l'instance. Les méthodes transforment l'état de façon contrôlée et les getters permettent de le consulter. Une méthode ne s'appelle pas sur la classe elle-même mais sur une instance.",
+          "On définit d'abord le moule et ses règles, puis on crée l'instance. Les méthodes transforment l'état de façon contrôlée et les propriétés en lecture seule permettent de le consulter. Une méthode ne s'appelle pas sur la classe elle-même mais sur une instance.",
       },
       {
         id: "m320-e5",
@@ -1131,108 +1163,60 @@ const serviceTest = new ServiceCommande({ envoyer: (msg) => messages.push(msg) }
         difficulty: "moyen",
         title: "Le panier fantôme",
         prompt:
-          "La méthode ajouter plante avec une erreur de type « Cannot read properties of undefined ». Clique sur la ligne qui contient l'erreur.",
-        hint: "Dans une méthode de classe, les attributs doivent être préfixés par this.",
-        code: `class Panier {
-  constructor() {
-    this.articles = [];
-  }
-  ajouter(article) {
-    articles.push(article);
-  }
-  total() {
-    return this.articles.length;
-  }
+          "La méthode Ajouter lève une NullReferenceException. Clique sur la ligne où l'erreur se produit.",
+        hint: "Un champ List<string> déclaré sans new() vaut null tant que rien ne l'initialise.",
+        code: `public class Panier
+{
+    private List<string> articles;
+
+    public void Ajouter(string article)
+    {
+        articles.Add(article);
+    }
+
+    public int Total()
+    {
+        return articles.Count;
+    }
 }`,
-        lang: "javascript",
-        buggyLine: 6,
-        fixedCode: `class Panier {
-  constructor() {
-    this.articles = [];
-  }
-  ajouter(article) {
-    this.articles.push(article);
-  }
-  total() {
-    return this.articles.length;
-  }
+        lang: "csharp",
+        buggyLine: 7,
+        fixedCode: `public class Panier
+{
+    private List<string> articles = new();
+
+    public void Ajouter(string article)
+    {
+        articles.Add(article);
+    }
+
+    public int Total()
+    {
+        return articles.Count;
+    }
 }`,
         explanation:
-          "Ligne 6, articles sans this fait référence à une variable locale inexistante. Il faut this.articles.push(article). Le constructeur a bien créé this.articles, mais la méthode ne le retrouve pas sans le préfixe this.",
+          "Ligne 7, articles vaut null car le champ n'a jamais été initialisé : articles.Add(article) lève une NullReferenceException. Il faut créer la liste à la déclaration (private List<string> articles = new();) ou dans le constructeur.",
       },
       {
         id: "m320-e6",
         moduleId: "m320",
-        type: "code",
-        language: "javascript",
+        type: "fill",
         difficulty: "moyen",
         title: "Un compte qui refuse le découvert",
         prompt:
-          "Complète gestionCompte(soldeInitial, operations) : crée un objet compte avec les méthodes deposer et retirer, applique chaque opération de type deposer ou retirer, refuse un retrait supérieur au solde, puis retourne le solde final.",
-        hint: "Utilise un objet avec des méthodes qui modifient compte.solde. Pour retirer, vérifie montant <= compte.solde avant de soustraire.",
-        starter: `function gestionCompte(soldeInitial, operations) {
-  const compte = {
-    solde: soldeInitial,
-    deposer(montant) {
-      // Ton code ici
-    },
-    retirer(montant) {
-      // Ton code ici
-    },
-  };
-
-  for (const operation of operations) {
-    if (operation.type === "deposer") {
-      compte.deposer(operation.montant);
-    } else if (operation.type === "retirer") {
-      compte.retirer(operation.montant);
-    }
-  }
-
-  return compte.solde;
-}`,
-        functionName: "gestionCompte",
-        tests: [
-          {
-            args: [100, [{ type: "deposer", montant: 50 }, { type: "retirer", montant: 30 }]],
-            expected: 120,
-            label: "Dépôt puis retrait autorisé",
-          },
-          { args: [50, [{ type: "retirer", montant: 80 }]], expected: 50, label: "Retrait refusé : solde inchangé" },
-          {
-            args: [0, [{ type: "deposer", montant: 20 }, { type: "retirer", montant: 20 }]],
-            expected: 0,
-            label: "Retrait de tout le solde",
-          },
-          { args: [30, []], expected: 30, label: "Aucune opération" },
+          "Complète la classe Compte pour qu'un retrait supérieur au solde soit refusé : le solde ne doit jamais devenir négatif. Le solde est privé et exposé en lecture seule par la propriété Solde.",
+        hint: "Vérifie montant > 0 et montant <= solde avant de soustraire dans Retirer.",
+        text: "public class Compte\n{\n  private decimal solde;\n\n  public decimal Solde => solde;\n\n  public Compte(decimal soldeInitial)\n  {\n    solde = soldeInitial;\n  }\n\n  public void Deposer(decimal montant)\n  {\n    if (montant > 0)\n    {\n      solde [[1]] montant;\n    }\n  }\n\n  public void Retirer(decimal montant)\n  {\n    if (montant > 0 && montant [[2]] solde)\n    {\n      solde [[3]] montant;\n    }\n  }\n}",
+        lang: "csharp",
+        blanks: [
+          { accept: ["+="], width: 5, placeholder: "?" },
+          { accept: ["<="], width: 5, placeholder: "?" },
+          { accept: ["-="], width: 5, placeholder: "?" },
         ],
-        solution: `function gestionCompte(soldeInitial, operations) {
-  const compte = {
-    solde: soldeInitial,
-    deposer(montant) {
-      if (montant > 0) {
-        this.solde += montant;
-      }
-    },
-    retirer(montant) {
-      if (montant > 0 && montant <= this.solde) {
-        this.solde -= montant;
-      }
-    },
-  };
-
-  for (const operation of operations) {
-    if (operation.type === "deposer") {
-      compte.deposer(operation.montant);
-    } else if (operation.type === "retirer") {
-      compte.retirer(operation.montant);
-    }
-  }
-
-  return compte.solde;
-}`,
+        bank: ["+=", "-=", "<=", ">=", ">", "="],
         explanation:
-          "Les méthodes de l'objet encapsulent les règles : un retrait n'est appliqué que si le montant est positif et inférieur ou égal au solde. Le solde ne peut donc jamais devenir négatif. Une erreur fréquente est d'écrire compte.solde -= operation.montant directement dans la boucle, sans vérifier le découvert possible.",
+          "Deposer ajoute le montant avec += ; Retirer vérifie que le montant est positif et inférieur ou égal au solde avant de soustraire avec -=. Le solde ne peut donc jamais devenir négatif. Une erreur fréquente est d'utiliser >= ou de soustraire sans vérifier le découvert possible.",
       },
       {
         id: "m320-e7",
@@ -1244,9 +1228,9 @@ const serviceTest = new ServiceCommande({ envoyer: (msg) => messages.push(msg) }
           "Rédige la conception d'une classe Reservation pour un cinéma : ses attributs (en précisant lesquels sont privés), ses méthodes principales et au moins une règle d'invariance qu'elle doit garantir. Ajoute une phrase sur la relation avec la classe Séance.",
         hint: "Pense aux états possibles d'une réservation et aux actions : réserver des places, confirmer, annuler.",
         modelAnswer:
-          "Class Reservation : attributs privés #id, #places (entier > 0), #statut (\"en attente\", \"confirmée\", \"annulée\") ; attributs lisibles film et séance. Méthodes : confirmer() (passe de « en attente » à « confirmée »), annuler() (passe à « annulée », interdit si déjà annulée), modifierPlaces(n) (valide n > 0 et disponible). Invariants : places >= 0, une réservation annulée ne peut plus être confirmée, le nombre de places réservées ne dépasse jamais la capacité de la séance. Relation : une Reservation est liée à une Séance (association 1..* réservations pour une séance) ; la Séance gère les places disponibles et Reservation lui demande la disponibilité via une méthode, sans modifier directement ses attributs. Exemple juste : une réservation n'est pas une séance (pas d'héritage), mais elle possède une référence vers sa séance (composition/association).",
+          "Classe Reservation : champs privés id, places (entier > 0) et statut (\"en attente\", \"confirmée\", \"annulée\") ; propriétés en lecture seule Film et Seance. Méthodes : Confirmer() (passe de « en attente » à « confirmée »), Annuler() (passe à « annulée », interdit si déjà annulée), ModifierPlaces(int n) (valide n > 0 et disponible). Invariants : places >= 0, une réservation annulée ne peut plus être confirmée, le nombre de places réservées ne dépasse jamais la capacité de la séance. Relation : une Reservation est liée à une Seance (association 1..* réservations pour une séance) ; la Seance gère les places disponibles et Reservation lui demande la disponibilité via une méthode, sans modifier directement ses attributs. Exemple juste : une réservation n'est pas une séance (pas d'héritage : pas de Reservation : Seance), mais elle possède une référence vers sa séance (composition/association).",
         explanation:
-          "On attend une classe cohérente avec des attributs privés, des méthodes qui portent les règles métier et au moins un invariant clair. Les pièges classiques : mettre tous les attributs publics, créer un héritage Reservation extends Seance (faux « est-un »), ou laisser l'appelant vérifier lui-même la capacité de la salle. Compare ta réponse à la correction et note ce que tu dois revoir.",
+          "On attend une classe cohérente avec des champs privés, des méthodes qui portent les règles métier et au moins un invariant clair. Les pièges classiques : mettre tous les champs publics, créer un héritage Reservation : Seance (faux « est-un »), ou laisser l'appelant vérifier lui-même la capacité de la salle. Compare ta réponse à la correction et note ce que tu dois revoir.",
       },
     ],
   },
@@ -1260,10 +1244,10 @@ const serviceTest = new ServiceCommande({ envoyer: (msg) => messages.push(msg) }
     kind: "ecole",
     periods: "40 périodes",
     description:
-      "Le style fonctionnel consiste à composer des fonctions pures et à transformer des données sans les modifier. Tu apprends map, filter et reduce, la composition, les closures et la récursivité, avec des exemples concrets en JavaScript.",
+      "Le style fonctionnel consiste à composer des fonctions pures et à transformer des données sans les modifier. Tu apprends les records immuables, LINQ (Where, Select, Aggregate), la composition, les closures et la récursivité, avec des exemples concrets en C#.",
     objectives: [
       "Reconnaître et écrire des fonctions pures, et éviter de modifier les données reçues.",
-      "Transformer des collections avec map, filter et reduce, et enchaîner les opérations.",
+      "Transformer des collections avec LINQ (Where, Select, Aggregate) et enchaîner les opérations.",
       "Écrire une fonction récursive avec un cas de base et un cas récursif.",
       "Utiliser les closures et choisir comment signaler une erreur dans un style fonctionnel.",
     ],
@@ -1277,25 +1261,27 @@ const serviceTest = new ServiceCommande({ envoyer: (msg) => messages.push(msg) }
         blocks: [
           {
             type: "p",
-            text: "Une fonction pure possède deux propriétés : pour les mêmes arguments, elle retourne toujours le même résultat, et elle ne produit aucun effet de bord. Un effet de bord, c'est tout ce qui touche au monde extérieur : modifier un tableau reçu, changer une variable globale, écrire dans un fichier, appeler console.log ou Math.random.",
+            text: "Une fonction pure possède deux propriétés : pour les mêmes arguments, elle retourne toujours le même résultat, et elle ne produit aucun effet de bord. Un effet de bord, c'est tout ce qui touche au monde extérieur : modifier une liste reçue, changer une variable globale, écrire dans un fichier, appeler Console.WriteLine ou Random.Shared.",
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Impur contre pur",
-            code: `// Impure : modifie le tableau reçu
-function ajouterImpure(panier, article) {
-  panier.push(article);
-  return panier;
+            code: `// Impure : modifie la liste reçue
+static List<string> AjouterImpur(List<string> panier, string article)
+{
+    panier.Add(article);
+    return panier;
 }
 
-// Pure : retourne un nouveau tableau
-function ajouterPur(panier, article) {
-  return [...panier, article];
+// Pure : retourne une nouvelle liste
+static List<string> AjouterPur(List<string> panier, string article)
+{
+    return panier.Append(article).ToList();
 }
 
-const panier = ["pain"];
-const nouveau = ajouterPur(panier, "lait");
+var panier = new List<string> { "pain" };
+var nouveau = AjouterPur(panier, "lait");
 // panier vaut toujours ["pain"]`,
           },
           {
@@ -1318,7 +1304,7 @@ const nouveau = ajouterPur(panier, "lait");
             type: "callout",
             variant: "tip",
             title: "Copier avant de modifier",
-            text: "Avec un tableau : const copie = [...original]. Avec un objet : const copie = { ...original, prix: 10 }. Attention : la copie est superficielle ; si l'objet contient un tableau imbriqué, il faut aussi le copier.",
+            text: "Avec une liste : var copie = original.ToList(). Avec un record : var copie = original with { Prix = 10 }; le record d'origine reste intact. Attention : la copie est superficielle ; si l'objet contient une liste imbriquée, il faut aussi la copier.",
           },
           {
             type: "p",
@@ -1327,77 +1313,81 @@ const nouveau = ajouterPur(panier, "lait");
         ],
         takeaways: [
           "Une fonction pure retourne toujours le même résultat pour les mêmes arguments et ne modifie rien d'extérieur.",
-          "Évite de muter les tableaux et objets reçus : crée des copies avec [...arr] ou {...obj}.",
+          "Évite de muter les listes et objets reçus : crée des copies avec ToList() ou with sur un record.",
           "Concentre les effets de bord (I/O, affichage, réseau) aux frontières du programme.",
         ],
       },
       {
         id: "m323-l2",
-        title: "map, filter, reduce et composition",
+        title: "Where, Select, Aggregate et composition",
         duration: 10,
         summary:
-          "Trois méthodes pour transformer des collections sans boucle manuelle : chacune exprime une intention différente.",
+          "Trois opérateurs LINQ pour transformer des collections sans boucle manuelle : chacun exprime une intention différente.",
         blocks: [
           {
             type: "p",
-            text: "En style fonctionnel, on décrit ce que l'on veut obtenir plutôt que comment parcourir le tableau. map transforme chaque élément, filter garde ceux qui passent un test, reduce agrège tout le tableau en une seule valeur. Les trois retournent un nouveau tableau ou une nouvelle valeur, sans modifier l'original.",
+            text: "En style fonctionnel, on décrit ce que l'on veut obtenir plutôt que comment parcourir la collection. Select transforme chaque élément, Where garde ceux qui passent un test, Aggregate agrège toute la collection en une seule valeur. Les opérateurs LINQ retournent une nouvelle séquence ou une nouvelle valeur, sans modifier l'original.",
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Un pipeline lisible",
-            code: `const commandes = [
-  { client: "Ana", prixHT: 100, quantite: 2, payee: true },
-  { client: "Léo", prixHT: 50, quantite: 1, payee: false },
-  { client: "Zoé", prixHT: 20, quantite: 3, payee: true },
-];
+            code: `var commandes = new[]
+{
+    new Commande("Ana", 100m, 2, Payee: true),
+    new Commande("Léo", 50m, 1, Payee: false),
+    new Commande("Zoé", 20m, 3, Payee: true),
+};
 
-const totalPaye = commandes
-  .filter((c) => c.payee)
-  .map((c) => c.prixHT * c.quantite)
-  .reduce((total, montant) => total + montant, 0);
+var totalPaye = commandes
+    .Where(c => c.Payee)
+    .Select(c => c.PrixHT * c.Quantite)
+    .Aggregate(0m, (total, montant) => total + montant);
 
-console.log(totalPaye); // 260`,
+Console.WriteLine(totalPaye); // 260
+
+public record Commande(string Client, decimal PrixHT, int Quantite, bool Payee);`,
           },
           {
             type: "table",
             headers: ["Méthode", "Rôle", "Résultat"],
             rows: [
-              ["map(fn)", "Transformer chaque élément", "Nouveau tableau de même longueur"],
-              ["filter(fn)", "Garder les éléments pour lesquels fn retourne true", "Nouveau tableau, longueur ≤ originale"],
-              ["reduce(fn, initial)", "Agréger les éléments en une valeur (somme, objet, chaîne…)", "La valeur accumulée"],
-              ["find(fn)", "Trouver le premier élément qui correspond", "L'élément ou undefined"],
+              ["Select(fn)", "Transformer chaque élément", "Nouvelle séquence de même longueur"],
+              ["Where(fn)", "Garder les éléments pour lesquels fn retourne true", "Nouvelle séquence, longueur ≤ originale"],
+              ["Aggregate(initial, fn)", "Agréger les éléments en une valeur (somme, objet, chaîne…)", "La valeur accumulée"],
+              ["FirstOrDefault(fn)", "Trouver le premier élément qui correspond", "L'élément ou null par défaut"],
             ],
           },
           {
             type: "callout",
             variant: "warning",
             title: "Trois pièges fréquents",
-            text: "1) Un map dont la fonction ne retourne rien produit un tableau de undefined. 2) forEach ne retourne pas de tableau : ne l'utilise pas pour transformer. 3) sort() modifie le tableau d'origine : écris [...tableau].sort(...) pour rester immutable.",
+            text: "1) Un Select dont la lambda ne retourne rien ne compile pas ou produit des valeurs par défaut. 2) foreach sert à produire un effet, pas à transformer : utilise Select pour créer une nouvelle séquence. 3) List<T>.Sort() modifie la liste d'origine : écris commandes.OrderBy(...).ToList() ou trie une copie pour rester immutable.",
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Composer de petites fonctions",
-            code: `const estAdulte = (personne) => personne.age >= 18;
-const nomComplet = (personne) => personne.prenom + " " + personne.nom;
-const enMajuscules = (texte) => texte.toUpperCase();
+            code: `Func<Personne, bool> estAdulte = p => p.Age >= 18;
+Func<Personne, string> nomComplet = p => p.Prenom + " " + p.Nom;
+Func<string, string> enMajuscules = t => t.ToUpper();
 
-const adultes = personnes
-  .filter(estAdulte)
-  .map(nomComplet)
-  .map(enMajuscules);`,
+var adultes = personnes
+    .Where(estAdulte)
+    .Select(nomComplet)
+    .Select(enMajuscules)
+    .ToList();`,
           },
           {
             type: "callout",
             variant: "tip",
             title: "Nomme tes fonctions intermédiaires",
-            text: "Une lambda de trois lignes est moins lisible qu'une fonction nommée estAdulte ou nomComplet. Les noms servent aussi de documentation et se réutilisent dans les tests.",
+            text: "Une lambda de trois lignes est moins lisible qu'une méthode nommée EstAdulte ou NomComplet. Les noms servent aussi de documentation et se réutilisent dans les tests.",
           },
         ],
         takeaways: [
-          "filter sélectionne, map transforme, reduce agrège : chacune a une intention claire.",
-          "Ces méthodes ne modifient pas le tableau d'origine ; attention toutefois à sort() qui, lui, mute.",
+          "Where sélectionne, Select transforme, Aggregate agrège : chacun a une intention claire.",
+          "LINQ ne modifie pas la collection d'origine ; attention toutefois à List<T>.Sort() qui, lui, mute.",
           "Découpe les pipelines en petites fonctions pures nommées et réutilisables.",
         ],
       },
@@ -1414,21 +1404,24 @@ const adultes = personnes
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Sommer un tableau imbriqué",
-            code: `function sommeProfonde(valeur) {
-  if (typeof valeur === "number") {
-    return valeur; // cas de base
-  }
+            code: `static int SommeProfonde(object valeur)
+{
+    if (valeur is int nombre)
+    {
+        return nombre; // cas de base
+    }
 
-  let total = 0;
-  for (const element of valeur) {
-    total += sommeProfonde(element); // cas récursif
-  }
-  return total;
+    var total = 0;
+    foreach (var element in (IEnumerable<object>)valeur)
+    {
+        total += SommeProfonde(element); // cas récursif
+    }
+    return total;
 }
 
-sommeProfonde([1, [2, [3, 4]], 5]); // 15`,
+// Exemple : SommeProfonde(new object[] { 1, new object[] { 2, new object[] { 3, 4 } }, 5 }) == 15`,
           },
           {
             type: "h",
@@ -1436,27 +1429,29 @@ sommeProfonde([1, [2, [3, 4]], 5]); // 15`,
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Un compteur privé grâce à une closure",
-            code: `function creerCompteur() {
-  let compte = 0;
-  return function () {
-    compte += 1;
-    return compte;
-  };
+            code: `static Func<int> CreerCompteur()
+{
+    var compte = 0;
+    return () =>
+    {
+        compte += 1;
+        return compte;
+    };
 }
 
-const suivant = creerCompteur();
-suivant(); // 1
-suivant(); // 2
+var suivant = CreerCompteur();
+Console.WriteLine(suivant()); // 1
+Console.WriteLine(suivant()); // 2
 // compte reste inaccessible de l'extérieur`,
           },
           {
             type: "list",
             items: [
               "Une closure capture les variables de son environnement au moment de sa création.",
-              "En JavaScript, une closure capture la variable elle-même, pas une copie de sa valeur au moment de la création.",
-              "Pour signaler une erreur : retourne une valeur explicite (null, objet { ok: false, erreur }) ou lève une exception avec throw.",
+              "En C#, une closure capture la variable elle-même, pas une copie de sa valeur au moment de la création.",
+              "Pour signaler une erreur : retourne une valeur explicite (null, résultat de type Result<T>) ou lève une exception avec throw.",
               "N'utilise pas d'exception pour un cas normal de contrôle de flux ; réserve-la aux situations vraiment exceptionnelles.",
             ],
           },
@@ -1464,7 +1459,7 @@ suivant(); // 2
             type: "callout",
             variant: "warning",
             title: "Toute récursion doit progresser",
-            text: "Si chaque appel ne réduit pas le problème, la pile d'appels grandit jusqu'au débordement (Maximum call stack size exceeded). Vérifie toujours que le cas de base est atteignable, y compris pour une entrée vide.",
+            text: "Si chaque appel ne réduit pas le problème, la pile d'appels grandit jusqu'au débordement (StackOverflowException). Vérifie toujours que le cas de base est atteignable, y compris pour une entrée vide.",
           },
         ],
         takeaways: [
@@ -1484,14 +1479,14 @@ suivant(); // 2
       {
         id: "m323-f2",
         moduleId: "m323",
-        front: "Quelle méthode utiliser pour garder seulement les éléments d'un tableau qui vérifient une condition ?",
-        back: "filter. map transforme tous les éléments, reduce les agrège en une seule valeur.",
+        front: "Quel opérateur LINQ utiliser pour garder seulement les éléments d'une collection qui vérifient une condition ?",
+        back: "Where. Select transforme tous les éléments, Aggregate les agrège en une seule valeur.",
       },
       {
         id: "m323-f3",
         moduleId: "m323",
-        front: "Quel est le piège de forEach quand on veut transformer un tableau ?",
-        back: "forEach ne retourne rien (undefined) : il sert à produire un effet, pas à créer un nouveau tableau. Utilise map.",
+        front: "Quel est le piège de foreach quand on veut transformer une collection ?",
+        back: "foreach sert à produire un effet, pas à créer une nouvelle collection. Utilise Select (LINQ) pour transformer.",
       },
       {
         id: "m323-f4",
@@ -1513,17 +1508,17 @@ suivant(); // 2
         type: "qcm",
         difficulty: "facile",
         title: "Repérer la fonction pure",
-        prompt: "Parmi ces quatre fonctions, laquelle est pure ?",
+        prompt: "Parmi ces quatre méthodes, laquelle est pure ?",
         hint: "Cherche celle qui ne modifie rien d'extérieur et ne dépend que de ses paramètres.",
-        code: `function a(t) { t.push(1); return t; }
-function b(t) { return [...t, 1]; }
-function c(t) { console.log(t); return t.length; }
-function d(t) { return t.length + Math.random(); }`,
-        lang: "javascript",
-        options: ["a", "b", "c", "d"],
+        code: `static List<int> A(List<int> t) { t.Add(1); return t; }
+static List<int> B(List<int> t) { return t.Append(1).ToList(); }
+static int C(List<int> t) { Console.WriteLine(t.Count); return t.Count; }
+static double D(List<int> t) { return t.Count + Random.Shared.NextDouble(); }`,
+        lang: "csharp",
+        options: ["A", "B", "C", "D"],
         correct: 1,
         explanation:
-          "b retourne un nouveau tableau sans modifier t : elle est pure. a mute le tableau reçu (effet de bord). c affiche dans la console (effet de bord). d dépend de Math.random(), donc deux appels avec le même argument peuvent donner des résultats différents.",
+          "B retourne une nouvelle liste sans modifier t : elle est pure. A mute la liste reçue (effet de bord). C affiche dans la console (effet de bord). D dépend de Random.Shared, donc deux appels avec le même argument peuvent donner des résultats différents.",
       },
       {
         id: "m323-e2",
@@ -1533,17 +1528,17 @@ function d(t) { return t.length + Math.random(); }`,
         title: "Le pipeline à compléter",
         prompt:
           "Complète le pipeline pour garder les employés actifs, récupérer leurs noms et les concaténer en une chaîne séparée par des espaces.",
-        hint: "Garder = filter, transformer = map, agréger en une seule valeur = reduce.",
-        text: "const noms = employes\n  .[[1]]((e) => e.actif)\n  .[[2]]((e) => e.nom)\n  .[[3]]((total, nom) => total + \" \" + nom, \"\");",
-        lang: "javascript",
+        hint: "Garder = Where, transformer = Select, agréger en une seule valeur = Aggregate.",
+        text: "var noms = employes\n  .[[1]](e => e.Actif)\n  .[[2]](e => e.Nom)\n  .[[3]](\"\", (total, nom) => total + \" \" + nom);",
+        lang: "csharp",
         blanks: [
-          { accept: ["filter"], width: 8, placeholder: "?" },
-          { accept: ["map"], width: 6, placeholder: "?" },
-          { accept: ["reduce"], width: 8, placeholder: "?" },
+          { accept: ["Where"], width: 8, placeholder: "?" },
+          { accept: ["Select"], width: 8, placeholder: "?" },
+          { accept: ["Aggregate"], width: 10, placeholder: "?" },
         ],
-        bank: ["filter", "map", "reduce", "forEach", "find"],
+        bank: ["Where", "Select", "Aggregate", "ForEach", "FirstOrDefault"],
         explanation:
-          "filter garde les employés actifs, map extrait les noms, reduce les assemble en une seule chaîne avec la valeur initiale \"\". forEach ne retourne pas de tableau et find ne retourne qu'un seul élément.",
+          "Where garde les employés actifs, Select extrait les noms, Aggregate les assemble en une seule chaîne avec la valeur initiale \"\". ForEach ne retourne pas de séquence et FirstOrDefault ne retourne qu'un seul élément.",
       },
       {
         id: "m323-e3",
@@ -1554,144 +1549,99 @@ function d(t) { return t.length + Math.random(); }`,
         prompt:
           "Remets dans l'ordre d'exécution les étapes du calcul du total TTC des commandes payées.",
         items: [
-          "const payees = commandes.filter((c) => c.payee);",
-          "const montants = payees.map((c) => c.prixHT * c.quantite);",
-          "const totalHT = montants.reduce((a, b) => a + b, 0);",
-          "const totalTTC = totalHT * 1.081;",
-          "return Math.round(totalTTC * 100) / 100;",
+          "var payees = commandes.Where(c => c.Payee).ToList();",
+          "var montants = payees.Select(c => c.PrixHT * c.Quantite).ToList();",
+          "var totalHT = montants.Aggregate(0m, (a, b) => a + b);",
+          "var totalTTC = totalHT * 1.081m;",
+          "return Math.Round(totalTTC, 2);",
         ],
-        lang: "javascript",
+        lang: "csharp",
         explanation:
-          "Chaque ligne dépend du résultat de la précédente : on filtre d'abord les commandes payées, on calcule leurs montants HT, on les additionne, on applique la TVA puis on arrondit. Enchaîner les méthodes dans un seul pipeline revient au même, dans cet ordre.",
+          "Chaque ligne dépend du résultat de la précédente : on filtre d'abord les commandes payées, on calcule leurs montants HT, on les additionne, on applique la TVA puis on arrondit. Enchaîner les opérateurs LINQ dans un seul pipeline revient au même, dans cet ordre.",
       },
       {
         id: "m323-e4",
         moduleId: "m323",
         type: "debug",
         difficulty: "moyen",
-        title: "Le tableau d'origine modifié",
+        title: "La liste d'origine modifiée",
         prompt:
-          "Cette fonction devait garder le tableau des scores intact, mais l'appelant constate que scores a été trié après l'appel. Clique sur la ligne qui crée le problème.",
-        hint: "En JavaScript, affecter un tableau à une autre variable ne le copie pas : les deux noms pointent vers le même tableau.",
-        code: `function classerMeilleurs(scores) {
-  // On veut garder le tableau d'origine intact
-  const copie = scores;
-  copie.sort((a, b) => b - a);
-  return copie.slice(0, 3);
+          "Cette méthode devait garder la liste des scores intacte, mais l'appelant constate que scores a été triée après l'appel. Clique sur la ligne qui crée le problème.",
+        hint: "En C#, affecter une liste à une autre variable ne la copie pas : les deux noms pointent vers le même objet.",
+        code: `static List<int> ClasserMeilleurs(List<int> scores)
+{
+    // On veut garder la liste d'origine intacte
+    var copie = scores;
+    copie.Sort((a, b) => b - a);
+    return copie.GetRange(0, 3);
 }`,
-        lang: "javascript",
-        buggyLine: 3,
-        fixedCode: `function classerMeilleurs(scores) {
-  // On veut garder le tableau d'origine intact
-  const copie = [...scores];
-  copie.sort((a, b) => b - a);
-  return copie.slice(0, 3);
+        lang: "csharp",
+        buggyLine: 4,
+        fixedCode: `static List<int> ClasserMeilleurs(List<int> scores)
+{
+    // On veut garder la liste d'origine intacte
+    var copie = scores.ToList();
+    copie.Sort((a, b) => b - a);
+    return copie.GetRange(0, 3);
 }`,
         explanation:
-          "Ligne 3, const copie = scores ne copie pas le tableau : copie et scores référencent le même objet. Le sort() modifie donc aussi scores. Il faut créer un nouveau tableau avec [...scores] (ou écrire [...scores].sort(...)).",
+          "Ligne 4, var copie = scores ne copie pas la liste : copie et scores référencent le même objet. Le Sort() modifie donc aussi scores. Il faut créer une nouvelle liste avec scores.ToList() (ou écrire scores.OrderByDescending(s => s).Take(3).ToList()).",
       },
       {
         id: "m323-e5",
         moduleId: "m323",
-        type: "code",
-        language: "javascript",
+        type: "fill",
         difficulty: "moyen",
         title: "Analyser des commandes en style fonctionnel",
         prompt:
-          "Écris analyserCommandes(commandes) qui retourne un objet { nombre, total } pour les commandes payées : nombre = nombre de commandes payées, total = somme des prix × quantités. Utilise filter, map et reduce, sans modifier le tableau reçu.",
-        hint: "Filtre les commandes payées, transforme-les en montants avec map, puis additionne avec reduce en partant de 0.",
-        starter: `function analyserCommandes(commandes) {
-  // Ton code ici
-  return { nombre: 0, total: 0 };
-}`,
-        functionName: "analyserCommandes",
-        tests: [
-          {
-            args: [
-              [
-                { prix: 10, quantite: 2, payee: true },
-                { prix: 5, quantite: 1, payee: false },
-                { prix: 20, quantite: 1, payee: true },
-              ],
-            ],
-            expected: { nombre: 2, total: 40 },
-            label: "Deux commandes payées sur trois",
-          },
-          { args: [[]], expected: { nombre: 0, total: 0 }, label: "Aucune commande" },
-          {
-            args: [[{ prix: 7.5, quantite: 2, payee: true }]],
-            expected: { nombre: 1, total: 15 },
-            label: "Prix décimal",
-          },
-          {
-            args: [
-              [
-                { prix: 100, quantite: 1, payee: false },
-                { prix: 3, quantite: 4, payee: false },
-              ],
-            ],
-            expected: { nombre: 0, total: 0 },
-            label: "Aucune commande payée",
-          },
+          "Complète la méthode AnalyserCommandes qui retourne un record Resultat (Nombre, Total) pour les commandes payées : Nombre = nombre de commandes payées, Total = somme des Prix × Quantite. Utilise Where, Select et Aggregate, sans modifier la collection reçue.",
+        hint: "Filtre les commandes payées, transforme-les en montants avec Select, puis additionne avec Aggregate en partant de 0m.",
+        text: "public record Commande(decimal Prix, int Quantite, bool Payee);\npublic record Resultat(int Nombre, decimal Total);\n\nstatic Resultat AnalyserCommandes(IEnumerable<Commande> commandes)\n{\n  var payees = commandes.[[1]](c => c.Payee).ToList();\n  var total = payees\n    .[[2]](c => c.Prix * c.Quantite)\n    .[[3]](0m, (somme, montant) => somme + montant);\n  return new Resultat([[4]], total);\n}",
+        lang: "csharp",
+        blanks: [
+          { accept: ["Where"], width: 8, placeholder: "?" },
+          { accept: ["Select"], width: 8, placeholder: "?" },
+          { accept: ["Aggregate"], width: 10, placeholder: "?" },
+          { accept: ["payees.Count"], width: 13, placeholder: "?" },
         ],
-        solution: `function analyserCommandes(commandes) {
-  const payees = commandes.filter((c) => c.payee);
-  const total = payees
-    .map((c) => c.prix * c.quantite)
-    .reduce((somme, montant) => somme + montant, 0);
-  return { nombre: payees.length, total };
-}`,
+        bank: ["Where", "Select", "Aggregate", "payees.Count", "ForEach", "Sum"],
         explanation:
-          "On filtre une seule fois, puis on calcule le total sur les commandes payées. Le second argument de reduce (0) est essentiel : sans lui, un tableau vide provoquerait une erreur et le total pour un seul élément ne serait pas additionné à 0. Les commandes non payées sont ignorées dans les deux calculs.",
+          "On filtre une seule fois avec Where, puis on calcule le total sur les commandes payées avec Select et Aggregate. Le premier argument de Aggregate (0m) est essentiel : sans valeur initiale, une séquence vide lèverait une exception. Les commandes non payées sont ignorées dans les deux calculs.",
       },
       {
         id: "m323-e6",
         moduleId: "m323",
-        type: "code",
-        language: "javascript",
+        type: "fill",
         difficulty: "difficile",
         title: "Aplatir un tableau imbriqué (récursivité)",
         prompt:
-          "Écris aplatir(tableau) qui retourne un nouveau tableau contenant tous les éléments, à n'importe quelle profondeur d'imbrication. N'utilise pas flat().",
-        hint: "Si l'élément courant est un tableau, appelle aplatir sur lui ; sinon ajoute-le au résultat.",
-        starter: `function aplatir(tableau) {
-  // Ton code ici
-  return [];
-}`,
-        functionName: "aplatir",
-        tests: [
-          { args: [[1, [2, [3, 4]], 5]], expected: [1, 2, 3, 4, 5], label: "Imbrication sur trois niveaux" },
-          { args: [[]], expected: [], label: "Tableau vide" },
-          { args: [[[["x"]], "y"]], expected: ["x", "y"], label: "Chaînes imbriquées" },
-          { args: [[1, 2, 3]], expected: [1, 2, 3], label: "Déjà plat" },
+          "Complète la méthode Aplatir qui retourne une nouvelle liste contenant tous les entiers, à n'importe quelle profondeur d'imbrication. Chaque élément est soit un int, soit un object[] imbriqué.",
+        hint: "Si l'élément courant est un object[], appelle Aplatir sur lui ; sinon ajoute-le au résultat.",
+        text: "static List<int> Aplatir(object[] tableau)\n{\n  var resultat = new List<int>();\n  foreach (var element in tableau)\n  {\n    if (element is object[] sousTableau)\n    {\n      resultat.[[1]](Aplatir([[2]]));\n    }\n    else\n    {\n      resultat.[[3]](([[4]])element);\n    }\n  }\n  return resultat;\n}",
+        lang: "csharp",
+        blanks: [
+          { accept: ["AddRange"], width: 9, placeholder: "?" },
+          { accept: ["sousTableau"], width: 12, placeholder: "?" },
+          { accept: ["Add"], width: 5, placeholder: "?" },
+          { accept: ["int"], width: 5, placeholder: "?" },
         ],
-        solution: `function aplatir(tableau) {
-  const resultat = [];
-  for (const element of tableau) {
-    if (Array.isArray(element)) {
-      resultat.push(...aplatir(element));
-    } else {
-      resultat.push(element);
-    }
-  }
-  return resultat;
-}`,
+        bank: ["AddRange", "sousTableau", "Add", "int", "tableau", "ToList", "string"],
         explanation:
-          "Le cas de base est implicite : un tableau sans sous-tableau renvoie ses éléments tels quels. Le cas récursif traite chaque sous-tableau avec aplatir et ajoute son résultat au tableau courant. Chaque appel travaille sur un tableau plus petit, donc la récursion s'arrête toujours.",
+          "Le cas de base est implicite : un tableau sans sous-tableau renvoie ses entiers tels quels. Le cas récursif traite chaque sous-tableau avec Aplatir et ajoute son résultat avec AddRange. Chaque appel travaille sur un tableau plus petit, donc la récursion s'arrête toujours.",
       },
       {
         id: "m323-e7",
         moduleId: "m323",
         type: "open",
         difficulty: "moyen",
-        title: "map contre forEach, et l'intérêt des fonctions pures",
+        title: "Select contre foreach, et l'intérêt des fonctions pures",
         prompt:
-          "Explique en quelques phrases la différence entre map et forEach. Puis explique pourquoi une fonction pure est plus facile à tester qu'une fonction qui modifie une variable globale.",
-        hint: "Pense au résultat retourné par chaque méthode, et à ce dont un test a besoin comme entrées.",
+          "Explique en quelques phrases la différence entre Select et foreach. Puis explique pourquoi une fonction pure est plus facile à tester qu'une fonction qui modifie une variable globale.",
+        hint: "Pense au résultat retourné par chaque construction, et à ce dont un test a besoin comme entrées.",
         modelAnswer:
-          "map retourne un nouveau tableau de même longueur contenant les résultats de la fonction appliquée à chaque élément ; forEach exécute une fonction pour chaque élément mais retourne undefined et sert donc à produire un effet (afficher, enregistrer), pas à transformer des données. Une fonction pure dépend uniquement de ses arguments et ne modifie rien d'extérieur : pour la tester, il suffit de l'appeler avec une entrée et de comparer la sortie attendue, sans initialiser d'état global ni de mock. Une fonction qui lit ou modifie une variable globale dépend d'un contexte caché : le test doit recréer cet état avant chaque appel et peut être perturbé par l'ordre des tests.",
+          "Select retourne une nouvelle séquence (paresseuse, transformée en liste avec ToList()) contenant les résultats de la fonction appliquée à chaque élément ; foreach exécute un bloc pour chaque élément mais ne retourne rien et sert donc à produire un effet (afficher, enregistrer), pas à transformer des données. Une fonction pure dépend uniquement de ses arguments et ne modifie rien d'extérieur : pour la tester, il suffit de l'appeler avec une entrée et de comparer la sortie attendue, sans initialiser d'état global ni de mock. Une fonction qui lit ou modifie une variable globale dépend d'un contexte caché : le test doit recréer cet état avant chaque appel et peut être perturbé par l'ordre des tests.",
         explanation:
-          "Les points attendus : map retourne un tableau, forEach non ; forEach est destiné aux effets. Pour les tests : fonction pure = entrées/sorties déterministes, pas d'état caché, pas de mock ; fonction impure = dépend d'un état extérieur, résultats variables, tests plus fragiles et dépendants de l'ordre.",
+          "Les points attendus : Select retourne une séquence, foreach non ; foreach est destiné aux effets. Pour les tests : fonction pure = entrées/sorties déterministes, pas d'état caché, pas de mock ; fonction impure = dépend d'un état extérieur, résultats variables, tests plus fragiles et dépendants de l'ordre.",
       },
     ],
   },
@@ -1705,7 +1655,7 @@ function d(t) { return t.length + Math.random(); }`,
     kind: "ecole",
     periods: "40 périodes",
     description:
-      "Un système distribué répartit le travail sur plusieurs machines qui communiquent par le réseau. Tu apprends les échanges client-serveur et asynchrones, les API REST, puis les réflexes de résilience et d'observabilité indispensables quand une panne est toujours possible.",
+      "Un système distribué répartit le travail sur plusieurs machines qui communiquent par le réseau. Tu apprends les échanges client-serveur et asynchrones, les API REST avec C# (HttpClient), puis les réflexes de résilience et d'observabilité indispensables quand une panne est toujours possible.",
     objectives: [
       "Expliquer les caractéristiques d'un système distribué : latence, pannes partielles, absence d'état partagé.",
       "Concevoir et consommer une API REST en respectant les verbes HTTP et les codes de statut.",
@@ -1737,32 +1687,32 @@ function d(t) { return t.length + Math.random(); }`,
           },
           {
             type: "code",
-            lang: "javascript",
+            lang: "csharp",
             title: "Appeler une API et vérifier la réponse",
-            code: `async function chargerArticle(id) {
-  const controleur = new AbortController();
-  const minuteur = setTimeout(() => controleur.abort(), 3000);
+            code: `static async Task<string> ChargerArticleAsync(int id, HttpClient http)
+{
+    using var controleur = new CancellationTokenSource(TimeSpan.FromSeconds(3));
 
-  try {
-    const reponse = await fetch("https://api.exemple.ch/articles/" + id, {
-      signal: controleur.signal,
-    });
+    try
+    {
+        using var reponse = await http.GetAsync(
+            "https://api.exemple.ch/articles/" + id,
+            controleur.Token);
 
-    if (!reponse.ok) {
-      throw new Error("Réponse HTTP " + reponse.status);
+        reponse.EnsureSuccessStatusCode();
+        return await reponse.Content.ReadAsStringAsync(controleur.Token);
     }
-
-    return await reponse.json();
-  } finally {
-    clearTimeout(minuteur);
-  }
+    catch (OperationCanceledException)
+    {
+        throw new TimeoutException("L'API n'a pas répondu en 3 secondes");
+    }
 }`,
           },
           {
             type: "callout",
             variant: "key",
-            title: "Toujours vérifier reponse.ok",
-            text: "fetch ne lève pas d'erreur pour un statut 404 ou 500 : la promesse se résout quand même. C'est à toi de tester reponse.ok (ou reponse.status) avant de lire le corps.",
+            title: "Toujours vérifier le statut HTTP",
+            text: "Avec HttpClient, EnsureSuccessStatusCode() lève une HttpRequestException pour tout statut hors 2xx (404, 500…). Tu peux aussi tester reponse.IsSuccessStatusCode avant de lire le corps. Un statut d'erreur n'est pas une exception réseau : c'est à toi de le traiter.",
           },
           {
             type: "h",
