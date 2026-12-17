@@ -6,6 +6,7 @@ import {
   Dumbbell,
   Flame,
   FlaskConical,
+  GraduationCap,
   Home,
   Layers,
   Map,
@@ -15,9 +16,11 @@ import {
 } from 'lucide-react';
 import { LESSON_MAP, MODULE_MAP } from '../data';
 import { useProgress } from '../context/ProgressContext';
+import { useTeacher } from '../context/TeacherContext';
 import { getLevelInfo, getStreakInfo, getTodayActivity, getTotalXp } from '../lib/progress';
 import { cx, dayKey, formatDayLong } from '../lib/utils';
 import { CommandPalette } from './CommandPalette';
+import { TeacherPanel } from './TeacherPanel';
 import { Ring } from './ui';
 
 interface NavItem {
@@ -102,6 +105,7 @@ export function Layout() {
   const location = useLocation();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { state } = useProgress();
+  const teacher = useTeacher();
 
   const today = dayKey();
   const todayActivity = getTodayActivity(state, today);
@@ -155,6 +159,20 @@ export function Layout() {
                 </Link>
               );
             })}
+            <button
+              type="button"
+              className={cx('side-link', 'side-link-teacher', teacher.open && 'is-active')}
+              onClick={teacher.togglePanel}
+              aria-haspopup="dialog"
+              aria-expanded={teacher.open}
+              aria-controls="teacher-panel"
+            >
+              <span className="side-link-icon">
+                <GraduationCap size={18} strokeWidth={2.1} />
+              </span>
+              <span className="side-link-label">Prof IA</span>
+              <span className="side-link-code">IA</span>
+            </button>
           </nav>
         </div>
 
@@ -196,6 +214,18 @@ export function Layout() {
             <span>{formatDayLong(today)}</span>
           </div>
           <div className="topbar-actions">
+            <button
+              type="button"
+              className={cx('teacher-trigger', teacher.open && 'is-active')}
+              onClick={teacher.togglePanel}
+              aria-haspopup="dialog"
+              aria-expanded={teacher.open}
+              aria-controls="teacher-panel"
+            >
+              <GraduationCap size={16} />
+              <span className="teacher-trigger-label">Prof IA</span>
+              <span className="teacher-dot is-online" aria-hidden="true" />
+            </button>
             <button type="button" className="search-trigger" aria-haspopup="dialog" aria-expanded={paletteOpen} onClick={() => setPaletteOpen(true)}>
               <Search size={16} />
               <span>Rechercher un cours, un exercice…</span>
@@ -222,6 +252,17 @@ export function Layout() {
             <span className="stat-chip stat-chip-xp">
               <Sparkles size={15} /> {totalXp} XP
             </span>
+            <button
+              type="button"
+              className="mobile-search-btn mobile-teacher-btn"
+              aria-haspopup="dialog"
+              aria-expanded={teacher.open}
+              aria-controls="teacher-panel"
+              onClick={teacher.togglePanel}
+              aria-label="Ouvrir Prof IA"
+            >
+              <GraduationCap size={19} />
+            </button>
             <button type="button" className="mobile-search-btn" aria-haspopup="dialog" aria-expanded={paletteOpen} onClick={() => setPaletteOpen(true)} aria-label="Rechercher">
               <Search size={19} />
             </button>
@@ -247,6 +288,7 @@ export function Layout() {
       </div>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <TeacherPanel />
     </div>
   );
 }

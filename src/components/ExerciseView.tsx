@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, Lightbulb, RotateCcw } from 'lucide-react';
 import type { Exercise } from '../data/types';
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, moduleOfExercise } from '../data';
 import { cx } from '../lib/utils';
 import { useProgress } from '../context/ProgressContext';
+import { useTeacher } from '../context/TeacherContext';
 import { CodeBlock, ExerciseTypeIcon, InlineText } from './ui';
 import {
   CodeBody,
@@ -43,6 +44,12 @@ export function ExerciseView({
   const [showHint, setShowHint] = useState(false);
   const [xpGained, setXpGained] = useState(0);
   const [resetKey, setResetKey] = useState(0);
+  const { registerExerciseFocus } = useTeacher();
+
+  useEffect(
+    () => registerExerciseFocus(exercise.moduleId, exercise.id),
+    [exercise.moduleId, exercise.id, registerExerciseFocus],
+  );
 
   const isExam = mode === 'exam';
   const submitted = phase === 'answered';
